@@ -287,42 +287,30 @@ const P=(name,cat,items,o={})=>({id:uid(),name,cat,deadline:'',note:'',links:[],
 const CALC=()=>({rate:'',hours:'',profit:40,charity:2,chMode:'from',mat:[{n:'Yarn',v:''}],ind:[{n:'Delivery',v:''},{n:'Marketing',v:''},{n:'Electricity',v:''},{n:'Tools',v:''},{n:'Packaging',v:''}]});
 function defaults(){const t=TODAY();const tasks=[
   T('Quran recitation','Deen',DAILY,{type:'quran',unit:'pages',time:'06:20'}),
-  T('Hifz — memorise / revise','Deen',DAILY,{time:'06:40'}),
-  T('Tajweed practice','Deen',D([1,3,5]),{time:'19:15'}),
-  T('Tafseer study','Deen',D([1,2,3,4,5]),{time:'17:30'}),
-  T('Other du’as','Deen',DAILY,{time:'20:30'}),
-  T('“The Firsts” — one episode','Deen',{t:'every',n:2,from:t},{time:'20:00',note:'Sahabah series on YouTube'}),
+  T('Quran memorise / revise','Deen',DAILY,{time:'06:40'}),
+  T('Islamic reading or lecture','Deen',D([1,3,5]),{time:'20:00'}),
+  T('Du’as','Deen',DAILY,{time:'20:30'}),
   T('Exercise','Health',D([1,3,5]),{time:'07:00',note:'e.g. 20 min walk + stretching'}),
-  T('Medicine — morning','Health',DAILY,{time:'09:00',note:'Edit to add name and dose'}),
-  T('Medicine — night','Health',DAILY,{time:'21:00'}),
-  T('Skin care — AM','Health',DAILY,{time:'07:45',note:'Cleanser → moisturiser → sunscreen'}),
-  T('Skin care — PM','Health',DAILY,{time:'21:45',note:'Cleanser → serum → night cream'}),
-  T('Food — calories','Health',DAILY,{type:'num',unit:'kcal',acc:true,time:'21:10',note:'Add each meal'}),
+  T('Medicine','Health',DAILY,{time:'09:00',note:'Edit to add name and dose, or delete'}),
+  T('Water — glasses','Health',DAILY,{type:'num',unit:'glasses',target:8,acc:true,time:'13:00'}),
+  T('Sleep on time','Health',DAILY,{opt:true,time:'22:30'}),
   T('Weight','Health',D([5]),{type:'num',unit:'kg',opt:true,time:'07:35',note:'Weekly weigh-in'}),
-  T('Room cleaning','Home',D([0]),{time:'11:00'}),
+  T('Tidy room','Home',D([0]),{time:'11:00'}),
   T('Laundry','Home',D([3,6]),{time:'10:00'}),
-  T('Water the plants','Home',{t:'every',n:3,from:t},{time:'20:40'}),
-  T('SMM course session','Learning & work',D([1,2,3,4,5]),{time:'16:45'}),
-  T('Agentic AI course session','Learning & work',DAILY,{time:'16:00'}),
-  T('Office to-dos review','Learning & work',D([1,2,3,4,5,6]),{time:'09:30'}),
-  T('Crochet app — build session','Learning & work',D([2,4,6]),{time:'19:15'}),
-  T('Hobby project time','Learning & work',D([0]),{time:'14:30'}),
-  T('Diary — today’s rant','Me',DAILY,{type:'text',opt:true,time:'21:20'})];
- const hz={pr:'exc',qs:'exc','az-p':'exc',ls:'exc',fast:'exc'};hz['t-'+tasks[0].id]='exc';hz['t-'+tasks[1].id]='exc';hz['t-'+tasks[2].id]='exc';
+  T('Water the plants','Home',{t:'every',n:3,from:t},{time:'18:00'}),
+  T('Study / course session','Learning & work',D([1,2,3,4,5]),{time:'16:00'}),
+  T('Work to-dos review','Learning & work',D([1,2,3,4,5]),{time:'09:30'}),
+  T('Read a book','Learning & work',DAILY,{opt:true,time:'21:30'}),
+  T('Diary','Me',DAILY,{type:'text',opt:true,time:'21:20'})];
+ const hz={pr:'exc',qs:'exc','az-p':'exc',ls:'exc',fast:'exc'};hz['t-'+tasks[0].id]='exc';hz['t-'+tasks[1].id]='exc';
  return{v:3,azv:3,since:t,skin:'peach',mc:'',periods:[],hz,az:AZ.map(a=>({...a})),calc:CALC(),
  longs:[{id:uid(),n:2,at:0,rounds:0}],fasts:{},fplan:{mt:false,bid:false,sunnah:true,dates:{},adj:0},muted:{},
- qs:[['36','fajr'],['48','dhuhr'],['78','asr'],['56','maghrib'],['67','isha'],['18','',[5]]].map(([n,a,d])=>({id:uid(),name:SN(+n),after:a,d:d||null})),
+ qs:[['67','isha']].map(([n,a,d])=>({id:uid(),name:SN(+n),after:a,d:d||null})),
  tasks,
  projects:[
-  P('Agentic AI course','Learning & work',['Module 1','Module 2','Module 3'],{note:'Set the course deadline with Edit'}),
-  P('SMM course','Learning & work',['Module 1','Module 2','Module 3']),
-  P('Office work','Learning & work',[],{note:'Your work to-do list'}),
-  P('Crochet patterns app','Learning & work',['List the features','Sketch the main screens','Pattern library','Projects tracker','Designs gallery','Expected rates calculator'],{note:'Patterns, projects, designs, expected rates'}),
+  P('My course','Learning & work',['Module 1','Module 2','Module 3'],{note:'Rename it and set the deadline with Edit'}),
+  P('Work','Learning & work',[],{note:'Your work to-do list'}),
   P('Last surahs by heart','Deen',[114,113,112,111,110,109,108,107,106,105].map(SN),{kind:'surah',note:'Tick each one once it’s memorised'}),
-  P('Hifz — other surahs','Deen',[SN(67),SN(55),SN(56)],{kind:'surah'}),
-  P('Quran in depth — tafseer','Deen',[SN(1)],{kind:'surah',note:'Surah by surah'}),
-  P('Tajweed lessons','Deen',['Makharij — points of articulation','Sifaat — letter qualities','Noon sakin & tanween','Meem sakin','Qalqalah','Madd — lengthening','Waqf — stopping rules'],{note:'Sample lessons — edit to match your course'}),
-  P('“The Firsts” — Sahabah series','Deen',['Episode 1'],{kind:'ep',note:'Islamic history and the stories of the Sahabah'}),
   P('Hobby projects','Me',[])],
  crochet:[sampleCrochet()]}}
 function sampleCrochet(){return{id:uid(),name:'Butterfly cardigan (sample)',status:'idea',client:'',deadline:'',pattern:'',purl:'',design:'Colours, yarn weight, hook size…',budget:2500,files:[],subs:['Buy yarn','Swatch & gauge','Body panels','Sleeves','Butterfly motifs','Join & finish'].map(t=>({id:uid(),t,done:false})),
@@ -483,7 +471,7 @@ const clsOf=st=>({done:'d',part:'p',exc:'x',skip:'s',opt:'o'}[st]||'');
 let view='today',day=TODAY(),azW=(h=>h<12?'m':h<19?'e':'s')(new Date().getHours()),azP='fajr',azEdit=false,openPr=null,openProj=new Set(),openIt=new Set(),openCr=new Set(),planTab='p',det=null,detMode='m',detM=mk(TODAY()),detY=TODAY().slice(0,4),perM=mk(TODAY());
 const TABS=[['today','Today','<path d="M4 6h16M4 12h16M4 18h10"/>'],['azkar','Azkar','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],['plan','Plans','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'],['period','Period','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'],['progress','Progress','<path d="M5 20V11M12 20V5M19 20v-6"/>'],['setup','Setup','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>']];
 function tabs(){const v=view==='detail'?'progress':view,TB=cfg?.hzOn===false?TABS.filter(t=>t[0]!=='period'):TABS;$('#tabs').style.setProperty('--n',TB.length);$('#tabs').innerHTML=TB.map(([id,l,p])=>`<a href="#${id}" class="${v===id?'on':''}"${v===id?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</a>`).join('')}
-function banner(){let b='';if(MODE!=='cloud')b+=`<div class="banner">${OWNER?'Saving on this device only. Open the app from your Claude link while signed in to keep your data safe across devices.':'Your entries are saved privately in this browser on this device. Nobody else, including the person who shared this app, can see them.'}</div>`;
+function banner(){let b='';if(MODE!=='cloud'&&OWNER)b+=`<div class="banner">${OWNER?'Saving on this device only. Open the app from your Claude link while signed in to keep your data safe across devices.':'Your entries are saved privately in this browser on this device. Nobody else, including the person who shared this app, can see them.'}</div>`;
  if(cfgBad||bad.size)b+=`<div class="banner">Some data couldn’t be loaded, so changes to it won’t be saved. Please reload.</div>`;return b}
 function greet(){const h=new Date().getHours();$('#greet').textContent='Assalamu alaikum · '+(h<5?'a peaceful night':h<12?'good morning':h<17?'good afternoon':h<20?'good evening':'rest well tonight')}
 const motto=sc=>sc==null||sc===0?'Bismillah, let’s begin':sc<.5?'Good start, keep going':sc<1?'Almost there!':'MashaAllah, all done!';
