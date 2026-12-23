@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily routine</title>
+<meta name="claude:search" content="A cheerful personal daily routine tracker and planner for a Muslim woman's day: log the five prayers plus Tahajjud, Ishraq and Chasht with rakats and surahs, count morning, evening, after-namaz and bedtime adhkar, track Quran, health, home, study and work tasks. It has a period tracker with haiz rules, plans with sub-steps, links and files, crochet projects with a price calculator, and month and year colour-box reviews. Bright peach theme that can be changed, like a habit tracker or bullet journal.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff8a6e">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Routine">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff5ec,#1b1411);--card:light-dark(#fff,#271d18);--ink:light-dark(#3b2418,#fbeee4);--mute:light-dark(#8c6b5a,#c2a796);--main:light-dark(#e85a3a,#ff9a76);--on:light-dark(#fff,#2a120a);--soft:light-dark(#ffe4d4,#40291f);--acc:light-dark(#d6336c,#ff8fb3);--ok:light-dark(#109c84,#5fd6bf);--line:light-dark(#f6dfd1,#3d2c24);--hz:light-dark(#ffd0dc,#5e2a3d);--h1:light-dark(#ffb38a,#5a2a1c);--h2:light-dark(#ff7d8f,#3b1d2a);--onhead:light-dark(#3b1a10,#ffe8dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,h4{font-weight:900;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{const s=JSON.parse(localStorage.getItem('rt-skin')||'null');if(s)for(const k in s)document.documentElement.style.setProperty('--'+k,s[k])}catch(e){}</script>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(115deg,var(--h1),var(--h2));color:var(--onhead);padding:calc(16px + env(safe-area-inset-top)) 0 22px;border-radius:0 0 28px 28px}
+header .wrap{display:flex;align-items:flex-end;gap:12px;justify-content:space-between}
+header h1{font-size:27px}header p{margin:2px 0 0;font-weight:700;opacity:.85;font-size:14px}
+#sv{font-size:12px;opacity:.8;text-align:right;font-weight:700}
+</style>
+<header><div class="wrap"><div><p id="greet">Assalamu alaikum</p><h1>Daily routine</h1></div><div id="sv">Loading…</div></div></header>
+
+<style>
+main{padding:16px 0 24px}
+.sec{margin:24px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sec h2{font-size:21px}.sec small{color:var(--mute);font-weight:700}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 2px 0 var(--line)}
+.muted{color:var(--mute);font-size:14px}
+.btn{border:0;border-radius:14px;padding:10px 16px;min-height:44px;background:var(--main);color:var(--on);font-weight:800;box-shadow:0 3px 0 color-mix(in srgb,var(--main) 60%,#000 20%);transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btn.warn{background:transparent;color:var(--acc);border:1.5px solid var(--acc);box-shadow:none}
+.dnav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.dnav .t{flex:1;text-align:center}.dnav .t b{display:block;font-size:18px}.dnav .t span{font-size:13px;color:var(--mute)}
+.ic{flex:none;width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ring{position:relative;width:108px;height:108px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}.ring .rb{stroke:var(--soft)}.ring .rf{stroke:var(--main);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:900 26px/1 Nunito,sans-serif;color:var(--main)}
+.hero h3{font-size:20px}
+.bt{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex}
+.bt i{display:block;height:100%;background:var(--main);border-radius:6px}.bt i.l{background:color-mix(in srgb,var(--main) 40%,var(--soft))}
+.hz{margin-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--hz);border-radius:16px;padding:12px;font-size:15px;width:100%;border:0;text-align:left}
+.hz.off{background:transparent;border:1.5px dashed var(--line)}
+.row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.ck{flex:none;width:34px;height:34px;border-radius:11px;border:2.5px solid var(--main);background:transparent;display:grid;place-items:center;color:transparent;padding:0;transition:transform .15s}
+.ck:active{transform:scale(.85)}.ck svg{width:18px;height:18px}
+.row.d>.ck{background:var(--main);color:var(--on)}
+.row.p>.ck{background:color-mix(in srgb,var(--main) 40%,transparent);color:var(--on)}
+.row.d.c .tx>b{text-decoration:line-through;opacity:.55}
+.row.x>.ck,.row.s>.ck,.row.o>.ck{border-style:dashed;opacity:.45}
+span.ck{cursor:default}
+.tx{flex:1;align-self:center}.tx>b{font-weight:800;display:block}.tx small{color:var(--mute);display:block;font-size:13px}
+.lk{border:0;background:none;color:var(--mute);font-size:14px;padding:8px;min-height:40px;text-decoration:underline;flex:none;font-weight:700}
+.pill{font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--soft);color:var(--ink);white-space:nowrap;align-self:center}
+.pill.ex{background:var(--hz)}.pill.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.inl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.inl input[type=number]{width:96px}.inl select{width:auto}.inl input[list]{flex:1 1 140px}
+.tx textarea{margin-top:6px;resize:vertical}
+</style>
+<main class="wrap" id="main"><p class="muted">Loading your routine…</p></main>
+
+<style>
+.pr{border-top:1px solid var(--line);padding:12px 0}.pr:first-child{border-top:0;padding-top:2px}
+.prh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.prh b{font-size:17px;margin-right:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:6px 13px;min-height:38px;font-size:14px;font-weight:700;transition:transform .12s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--main);color:var(--on);border-color:var(--main)}
+.chip.on.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.on.bad{background:var(--acc);border-color:var(--acc);color:#fff}
+.units{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px;display:grid;gap:10px}
+.unit .uh{display:flex;align-items:center;gap:8px;font-weight:800}.unit .uh span{margin-right:auto}
+.unit .ic{width:36px;height:36px;font-size:18px}
+.rk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
+.rk label{font-size:12px;color:var(--mute);font-weight:700}
+.rk .fo{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:14px}
+.dz{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px;margin-bottom:10px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .3s}
+.dz:active{transform:scale(.985)}
+.dz.done{background:linear-gradient(135deg,var(--main),var(--acc));color:var(--on);border-color:transparent}.dz.done .en,.dz.done .src{color:inherit;opacity:.9}
+.ar{font:400 24px/1.95 Amiri,serif;text-align:right}
+.en{color:var(--mute);font-size:14px;margin:6px 0 0}.src{font-size:12px;color:var(--mute);font-weight:700}
+.cnt{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+.cnt b{font:900 30px/1 Nunito,sans-serif}.cnt .bt{flex:1;height:9px}
+.dz.done .bt{background:rgba(255,255,255,.3)}.dz.done .bt i{background:#fff}
+.pop{animation:pop .25s}@keyframes pop{50%{transform:scale(1.25)}}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:16px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:12px;min-height:44px;font-weight:800;font-size:14px;padding:0 4px}
+.seg button.on{background:var(--card);box-shadow:0 2px 4px rgba(0,0,0,.1);color:var(--main)}
+.azed{display:flex;gap:4px;justify-content:flex-end;margin-top:8px}
+</style>
+
+<style>
+.proj{margin-bottom:12px}.ph{display:flex;gap:10px;align-items:flex-start}.ph h3{font-size:19px;flex:1}
+.dl{font-size:13px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--soft);white-space:nowrap}.dl.late{background:var(--acc);color:#fff}
+.addf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin-top:10px}.addf input[type=date]{width:auto;max-width:150px}
+.addf.two2{grid-template-columns:minmax(0,1fr) auto}
+.subs{margin:4px 0 4px 46px;padding-left:12px;border-left:3px solid var(--soft)}
+.subs .row{padding:6px 0}.subs .ck{width:28px;height:28px;border-radius:9px}
+.att{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.att a,.att span.f{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:12px;padding:6px 10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;max-width:100%}
+.att img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}
+.att .x{border:0;background:none;color:var(--mute);font-size:18px;padding:0 4px;min-height:32px}
+.sub-h{font-size:13px;font-weight:900;color:var(--mute);margin:14px 0 4px}
+.calc{display:grid;gap:10px}
+.calc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc label{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--mute)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 110px 36px;gap:6px;align-items:center}
+.crow .x{border:0;background:var(--soft);border-radius:10px;height:36px}
+.line{display:flex;justify-content:space-between;font-weight:800;padding:6px 10px;background:var(--bg);border-radius:10px}
+.res{background:linear-gradient(135deg,var(--main),var(--acc));color:var(--on);border-radius:18px;padding:14px}
+.res .big2{font:900 34px/1.1 Nunito,sans-serif}.res p{margin:4px 0 0;font-size:14px;opacity:.95}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--soft);display:block}
+.heat i.f{background:transparent}.heat i.t{outline:2px solid var(--acc);outline-offset:1px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px;align-items:center}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.br{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:8px 0;font-size:15px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.br:first-child{border-top:0}.br b{text-align:right;font-variant-numeric:tabular-nums}
+a.br span::after{content:" ›";color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats .card b{font:900 28px/1.1 Nunito,sans-serif;color:var(--main);display:block}
+.stats .card span{font-size:14px;color:var(--mute);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:12px;color:var(--mute);text-align:center;font-weight:800}
+.cd{border-radius:12px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:800;line-height:1.1}
+.cd small{font-size:10px;font-weight:700;opacity:.85}
+.cd.today{outline:2.5px solid var(--acc);outline-offset:1px}
+.yr{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 8px;align-items:center;font-size:12px;color:var(--mute)}
+.yr div{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
+.yr i{aspect-ratio:1;border-radius:2px;display:block}
+.st-done{background:var(--main);color:var(--on)}
+.st-part{background:color-mix(in srgb,var(--main) 45%,var(--soft))}
+.st-miss{background:var(--soft);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 50%,transparent)}
+.st-exc,.st-per{background:var(--hz)}
+.st-pred{box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--hz) 40%,transparent)}
+.st-skip{background:repeating-linear-gradient(45deg,var(--soft) 0 3px,transparent 3px 6px)}
+.st-none{background:var(--soft);opacity:.55}
+.st-off,.st-future,.st-opt{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.vbars{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:10px}
+.vbars i{flex:1;background:var(--main);border-radius:3px 3px 0 0;min-height:2px}.vbars i.z{background:var(--soft)}
+.entry{border-top:1px solid var(--line);padding:10px 0}.entry:first-child{border-top:0}.entry p{margin:4px 0 0;white-space:pre-wrap}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{border:2px solid var(--line);border-radius:14px;padding:6px 10px 6px 6px;background:var(--card);display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;font-size:14px}
+.sw button.on{border-color:var(--ink)}
+.sw i{width:28px;height:28px;border-radius:8px;display:block}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.rule:first-of-type{border-top:0}.rule select{width:auto;padding:6px 8px}
+</style>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .wrap{display:grid;grid-template-columns:repeat(var(--n,6),1fr);padding:0 2px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:800;min-height:56px}
+nav a svg{width:24px;height:24px;transition:transform .2s}nav a.on{color:var(--main)}nav a.on svg{transform:translateY(-2px) scale(1.1)}
+#sheet{position:fixed;inset:0;background:rgba(40,15,5,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+#sheet.open{display:flex}
+#sheet form{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#sheet label{display:grid;gap:4px;font-size:14px;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.daysel{display:flex;gap:4px;flex-wrap:wrap}
+.daysel label{display:flex!important;align-items:center;gap:4px;font-weight:700!important;background:var(--soft);border-radius:8px;padding:6px 8px}
+.daysel input,.cb input{width:auto}
+.cb{display:flex!important;align-items:center;gap:8px;font-weight:700!important}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.acts .warn{margin-right:auto}
+.banner{background:var(--hz);border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:800;font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.pill.stk{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);display:inline-flex;gap:3px;align-items:center}
+.grip{border:0;background:none;color:var(--mute);width:34px;height:40px;margin-left:-8px;display:grid;place-items:center;cursor:grab;touch-action:none;flex:none;border-radius:10px}
+.grip:active{cursor:grabbing}.grip svg{width:18px;height:18px}
+.sec h2{margin-right:auto}.ph h3{margin-right:auto}
+.dragging{box-shadow:0 14px 34px rgba(60,20,10,.25);opacity:.96;border-radius:22px;background:var(--bg)}
+.ph-drop{border:2.5px dashed var(--main);border-radius:22px;margin:10px 0;opacity:.6}
+.mini{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}.mini i{aspect-ratio:1;border-radius:2px;display:block}
+.flash{animation:fl 2s}@keyframes fl{0%,50%{box-shadow:0 0 0 4px var(--acc);border-radius:14px}}
+.cf{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:30;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+</style>
+<nav><div class="wrap" id="tabs"></div></nav>
+<div id="sheet"><form id="sf" data-form="sheet"></form></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<datalist id="surahs"></datalist>
+<input type="file" id="fpick" multiple hidden>
+
+<script src="azkar.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const dd=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const TODAY=()=>ds(new Date());
+const uid=()=>Math.random().toString(36).slice(2,9);
+const mk=s=>s.slice(0,7);
+const addM=(k,n)=>{const d=pd(k+'-01');d.setMonth(d.getMonth()+n);return ds(d).slice(0,7)};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const to=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtD=s=>pd(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtS=s=>pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const fmtM=k=>pd(k+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const num=v=>Math.round(v*10)/10;
+const rs=v=>'Rs '+Math.round(v||0).toLocaleString('en-US');
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const hijri=s=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(pd(s))}catch(e){return ''}};
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+const SURAHS="Al-Fatiha|Al-Baqarah|Aal-e-Imran|An-Nisa|Al-Ma'idah|Al-An'am|Al-A'raf|Al-Anfal|At-Tawbah|Yunus|Hud|Yusuf|Ar-Ra'd|Ibrahim|Al-Hijr|An-Nahl|Al-Isra|Al-Kahf|Maryam|Ta-Ha|Al-Anbiya|Al-Hajj|Al-Mu'minun|An-Nur|Al-Furqan|Ash-Shu'ara|An-Naml|Al-Qasas|Al-Ankabut|Ar-Rum|Luqman|As-Sajdah|Al-Ahzab|Saba|Fatir|Ya-Sin|As-Saffat|Sad|Az-Zumar|Ghafir|Fussilat|Ash-Shura|Az-Zukhruf|Ad-Dukhan|Al-Jathiyah|Al-Ahqaf|Muhammad|Al-Fath|Al-Hujurat|Qaf|Adh-Dhariyat|At-Tur|An-Najm|Al-Qamar|Ar-Rahman|Al-Waqi'ah|Al-Hadid|Al-Mujadila|Al-Hashr|Al-Mumtahanah|As-Saff|Al-Jumu'ah|Al-Munafiqun|At-Taghabun|At-Talaq|At-Tahrim|Al-Mulk|Al-Qalam|Al-Haqqah|Al-Ma'arij|Nuh|Al-Jinn|Al-Muzzammil|Al-Muddaththir|Al-Qiyamah|Al-Insan|Al-Mursalat|An-Naba|An-Nazi'at|Abasa|At-Takwir|Al-Infitar|Al-Mutaffifin|Al-Inshiqaq|Al-Buruj|At-Tariq|Al-A'la|Al-Ghashiyah|Al-Fajr|Al-Balad|Ash-Shams|Al-Layl|Ad-Duha|Ash-Sharh|At-Tin|Al-Alaq|Al-Qadr|Al-Bayyinah|Az-Zalzalah|Al-Adiyat|Al-Qari'ah|At-Takathur|Al-Asr|Al-Humazah|Al-Fil|Quraysh|Al-Ma'un|Al-Kawthar|Al-Kafirun|An-Nasr|Al-Masad|Al-Ikhlas|Al-Falaq|An-Nas".split('|');
+const SN=i=>`${i}. ${SURAHS[i-1]}`;
+const AYAH=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const snum=v=>{const m=String(v||'').match(/^(\d+)/);return m?Math.min(114,Math.max(1,+m[1])):0};
+const hp=s=>{try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(pd(s));return{d:+p.find(x=>x.type==='day').value,m:+p.find(x=>x.type==='month').value}}catch(e){return{d:0,m:0}}};
+const FT={ramadan:'Ramadan',qaza:'Qaza (make-up)',nafl:'Nafl',mt:'Monday / Thursday',bid:'Ayyam al-Bid',arafah:'Day of Arafah',ashura:'Ashura',shawwal:'Six of Shawwal',other:'Other'};
+const GC='Google Calendar',APP=location.href.split('#')[0];
+const slug=n=>String(n||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const linksHTML=(k,txt)=>`${esc(txt)}<br><br><a href="${APP}#do-${k}">✓ Mark as done</a> · <a href="${APP}#go-${k}">Open in app</a>`;
+$('#surahs').innerHTML=SURAHS.map((n,i)=>`<option value="${i+1}. ${esc(n)}">`).join('');
+
+/* ---------- themes ---------- */
+const SK={
+ peach:{n:'Peach sunrise',bg:['#fff5ec','#1b1411'],card:['#ffffff','#271d18'],ink:['#3b2418','#fbeee4'],mute:['#8c6b5a','#c2a796'],main:['#e85a3a','#ff9a76'],on:['#ffffff','#2a120a'],soft:['#ffe4d4','#40291f'],acc:['#d6336c','#ff8fb3'],ok:['#109c84','#5fd6bf'],line:['#f6dfd1','#3d2c24'],hz:['#ffd0dc','#5e2a3d'],h1:['#ffb38a','#5a2a1c'],h2:['#ff7d8f','#3b1d2a'],onhead:['#3b1a10','#ffe8dc']},
+ mint:{n:'Mint & peach',bg:['#f2fbf8','#111a18'],card:['#ffffff','#1a2523'],ink:['#173a33','#e3f5ef'],mute:['#5d7f77','#9dbfb6'],main:['#0f9b86','#5fd6bf'],on:['#ffffff','#08201b'],soft:['#d8f3ec','#243a35'],acc:['#f2704f','#ffa086'],ok:['#0f9b86','#5fd6bf'],line:['#d9eee7','#2a3d38'],hz:['#ffd6dc','#5a2a35'],h1:['#9ee6d3','#1f4a42'],h2:['#ffc7a8','#4a2a20'],onhead:['#103029','#e3f5ef']},
+ berry:{n:'Berry pop',bg:['#fff3f7','#1a1016'],card:['#ffffff','#261920'],ink:['#3d1630','#f9e6f0'],mute:['#8a5d77','#c6a0b4'],main:['#c2387a','#ff8fc2'],on:['#ffffff','#2b0d1c'],soft:['#fbdbe9','#41253a'],acc:['#7b4fd6','#bfa2ff'],ok:['#14a38b','#5fd6bf'],line:['#f5d9e6','#3d2735'],hz:['#e8d2ff','#47306b'],h1:['#ffb0d0','#4d1e3a'],h2:['#c7a6ff','#2e2052'],onhead:['#3d1630','#fbe6f2']},
+ sky:{n:'Sky & sun',bg:['#f1f7ff','#0f1520'],card:['#ffffff','#182132'],ink:['#1b2e4a','#e4eefc'],mute:['#5b7091','#9fb3d1'],main:['#2f73d9','#8db8ff'],on:['#ffffff','#0b1a30'],soft:['#dbe8fb','#24334d'],acc:['#f08a24','#ffc078'],ok:['#14a38b','#5fd6bf'],line:['#dce7f6','#28354b'],hz:['#ffd6e0','#55304a'],h1:['#a9d0ff','#1d3557'],h2:['#ffd49a','#4a3518'],onhead:['#13243d','#e4eefc']},
+ night:{n:'Cosy night',bg:['#15110f','#15110f'],card:['#221b17','#221b17'],ink:['#f6e8dc','#f6e8dc'],mute:['#b39f8f','#b39f8f'],main:['#ff9a76','#ff9a76'],on:['#2a120a','#2a120a'],soft:['#3a2c24','#3a2c24'],acc:['#ff8fb3','#ff8fb3'],ok:['#5fd6bf','#5fd6bf'],line:['#3a2e27','#3a2e27'],hz:['#5e2a3d','#5e2a3d'],h1:['#4a2418','#4a2418'],h2:['#3a1a2a','#3a1a2a'],onhead:['#ffe8dc','#ffe8dc']}};
+function applySkin(){const s=SK[cfg?.skin]||SK.peach,o={};for(const k in s)if(k!=='n')o[k]=`light-dark(${s[k][0]},${s[k][1]})`;
+ if(cfg?.mc){o.main=cfg.mc;const h=cfg.mc.replace('#',''),[r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),L=.2126*r+.7152*g+.0722*b;o.on=L>.55?'#2a1a12':'#fff'}
+ const rt=document.documentElement;for(const k in o)rt.style.setProperty('--'+k,o[k]);try{localStorage.setItem('rt-skin',JSON.stringify(o))}catch(e){}}
+
+/* ---------- fun ---------- */
+let tmT=0,lastRect=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tmT);tmT=setTimeout(()=>t.classList.remove('show'),2600)}
+function burst(n=16){if(RM.matches||!lastRect)return;const r=lastRect,x=r.left+r.width/2,y=r.top+r.height/2,cs=['var(--main)','var(--acc)','var(--ok)','#ffc94d','var(--h1)'];
+ for(let i=0;i<n;i++){const e=document.createElement('i');e.className='cf';const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
+  e.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%cs.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-30}px;--r:${Math.random()*540}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const YAY=['MashaAllah!','Well done!','Keep going!','Alhamdulillah!','Lovely!','You’re on a roll!'];
+function cheer(msg,big){burst(big?34:16);if(msg)toast(msg)}
+
+/* ---------- defaults ---------- */
+const PR=[
+ {id:'tahajjud',n:'Tahajjud',nf:1,u:[['Nafl',2],['Nafl',2]]},
+ {id:'fajr',n:'Fajr',u:[['Sunnah',2],['Fard',2]]},
+ {id:'ishraq',n:'Ishraq',nf:1,u:[['Nafl',2]]},
+ {id:'chasht',n:'Chasht',nf:1,u:[['Nafl',4]]},
+ {id:'dhuhr',n:'Dhuhr',u:[['Sunnah',4],['Fard',4],['Sunnah',2],['Nafl',2]]},
+ {id:'asr',n:'Asr',u:[['Fard',4]]},
+ {id:'maghrib',n:'Maghrib',u:[['Fard',3],['Sunnah',2],['Nafl',2]]},
+ {id:'isha',n:'Isha',u:[['Fard',4],['Sunnah',2],['Witr',3],['Nafl',2]]}];
+const FARD=PR.filter(p=>!p.nf);
+const FST=[['ontime','On time'],['late','Late'],['qaza','Qaza'],['missed','Missed']];
+const NST=[['ontime','Prayed'],['missed','Missed']];
+const AZW=[['m','Morning'],['e','Evening'],['p','After namaz'],['s','Bedtime']];
+const CATS=['Deen','Health','Home','Learning & work','Me','Scheduled'];
+const TYPES=[['check','Tick box'],['num','Number (calories, weight, minutes…)'],['quran','Quran log (pages / ayat / ruku)'],['text','Diary / notes']];
+const RULES=[['exc','Excused'],['skip','Skipped'],['opt','Optional'],['keep','Keep as normal']];
+const T=(name,cat,freq,o={})=>({id:uid(),name,cat,freq,type:'check',time:'',note:'',opt:false,unit:'',target:'',mode:'log',acc:false,...o});
+const D=a=>({t:'days',d:a}),DAILY={t:'daily'};
+const IT=x=>({id:uid(),t:x,done:false,due:'',subs:[]});
+const P=(name,cat,items,o={})=>({id:uid(),name,cat,deadline:'',note:'',links:[],files:[],...o,items:items.map(IT)});
+const CALC=()=>({rate:'',hours:'',profit:40,charity:2,chMode:'from',mat:[{n:'Yarn',v:''}],ind:[{n:'Delivery',v:''},{n:'Marketing',v:''},{n:'Electricity',v:''},{n:'Tools',v:''},{n:'Packaging',v:''}]});
+function defaults(){const t=TODAY();const tasks=[
+  T('Quran recitation','Deen',DAILY,{type:'quran',unit:'pages',time:'06:20'}),
+  T('Hifz — memorise / revise','Deen',DAILY,{time:'06:40'}),
+  T('Tajweed practice','Deen',D([1,3,5]),{time:'19:15'}),
+  T('Tafseer study','Deen',D([1,2,3,4,5]),{time:'17:30'}),
+  T('Other du’as','Deen',DAILY,{time:'20:30'}),
+  T('“The Firsts” — one episode','Deen',{t:'every',n:2,from:t},{time:'20:00',note:'Sahabah series on YouTube'}),
+  T('Exercise','Health',D([1,3,5]),{time:'07:00',note:'e.g. 20 min walk + stretching'}),
+  T('Medicine — morning','Health',DAILY,{time:'09:00',note:'Edit to add name and dose'}),
+  T('Medicine — night','Health',DAILY,{time:'21:00'}),
+  T('Skin care — AM','Health',DAILY,{time:'07:45',note:'Cleanser → moisturiser → sunscreen'}),
+  T('Skin care — PM','Health',DAILY,{time:'21:45',note:'Cleanser → serum → night cream'}),
+  T('Food — calories','Health',DAILY,{type:'num',unit:'kcal',acc:true,time:'21:10',note:'Add each meal'}),
+  T('Weight','Health',D([5]),{type:'num',unit:'kg',opt:true,time:'07:35',note:'Weekly weigh-in'}),
+  T('Room cleaning','Home',D([0]),{time:'11:00'}),
+  T('Laundry','Home',D([3,6]),{time:'10:00'}),
+  T('Water the plants','Home',{t:'every',n:3,from:t},{time:'20:40'}),
+  T('SMM course session','Learning & work',D([1,2,3,4,5]),{time:'16:45'}),
+  T('Agentic AI course session','Learning & work',DAILY,{time:'16:00'}),
+  T('Office to-dos review','Learning & work',D([1,2,3,4,5,6]),{time:'09:30'}),
+  T('Crochet app — build session','Learning & work',D([2,4,6]),{time:'19:15'}),
+  T('Hobby project time','Learning & work',D([0]),{time:'14:30'}),
+  T('Diary — today’s rant','Me',DAILY,{type:'text',opt:true,time:'21:20'})];
+ const hz={pr:'exc',qs:'exc','az-p':'exc',ls:'exc',fast:'exc'};hz['t-'+tasks[0].id]='exc';hz['t-'+tasks[1].id]='exc';hz['t-'+tasks[2].id]='exc';
+ return{v:3,azv:3,since:t,skin:'peach',mc:'',periods:[],hz,az:AZ.map(a=>({...a})),calc:CALC(),
+ longs:[{id:uid(),n:2,at:0,rounds:0}],fasts:{},fplan:{mt:false,bid:false,sunnah:true,dates:{},adj:0},muted:{},
+ qs:[['36','fajr'],['48','dhuhr'],['78','asr'],['56','maghrib'],['67','isha'],['18','',[5]]].map(([n,a,d])=>({id:uid(),name:SN(+n),after:a,d:d||null})),
+ tasks,
+ projects:[
+  P('Agentic AI course','Learning & work',['Module 1','Module 2','Module 3'],{note:'Set the course deadline with Edit'}),
+  P('SMM course','Learning & work',['Module 1','Module 2','Module 3']),
+  P('Office work','Learning & work',[],{note:'Your work to-do list'}),
+  P('Crochet patterns app','Learning & work',['List the features','Sketch the main screens','Pattern library','Projects tracker','Designs gallery','Expected rates calculator'],{note:'Patterns, projects, designs, expected rates'}),
+  P('Last surahs by heart','Deen',[114,113,112,111,110,109,108,107,106,105].map(SN),{kind:'surah',note:'Tick each one once it’s memorised'}),
+  P('Hifz — other surahs','Deen',[SN(67),SN(55),SN(56)],{kind:'surah'}),
+  P('Quran in depth — tafseer','Deen',[SN(1)],{kind:'surah',note:'Surah by surah'}),
+  P('Tajweed lessons','Deen',['Makharij — points of articulation','Sifaat — letter qualities','Noon sakin & tanween','Meem sakin','Qalqalah','Madd — lengthening','Waqf — stopping rules'],{note:'Sample lessons — edit to match your course'}),
+  P('“The Firsts” — Sahabah series','Deen',['Episode 1'],{kind:'ep',note:'Islamic history and the stories of the Sahabah'}),
+  P('Hobby projects','Me',[])],
+ crochet:[sampleCrochet()]}}
+function sampleCrochet(){return{id:uid(),name:'Butterfly cardigan (sample)',status:'idea',client:'',deadline:'',pattern:'',purl:'',design:'Colours, yarn weight, hook size…',budget:2500,files:[],subs:['Buy yarn','Swatch & gauge','Body panels','Sleeves','Butterfly motifs','Join & finish'].map(t=>({id:uid(),t,done:false})),
+ calc:{rate:100,hours:50,profit:40,mat:[{n:'Yarn',v:1900},{n:'Buttons',v:100}],ind:[{n:'Delivery of raw material',v:300},{n:'Marketing',v:''},{n:'Electricity',v:''},{n:'Tools',v:''},{n:'Packaging',v:''}]}}}
+
+/* ---------- storage ---------- */
+let OWNER=false,db=null,assets=null,mcp=null,dk=null,dkState='unavailable',dls={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}},base='',MODE='local',cfg=null,cfgBad=false,ready=false;
+const months={},bad=new Set(),dirty=new Set();let tm=0;
+const S={
+ async get(k){if(db){const s=await to(db.doc(base+k).get(),12000);return s.exists?JSON.parse(JSON.stringify(s.data())):null}
+  try{const v=localStorage.getItem('rt-'+k);return v?JSON.parse(v):null}catch(e){return null}},
+ async set(k,v){if(db)return db.doc(base+k).set(v);localStorage.setItem('rt-'+k,JSON.stringify(v))}};
+const sv=t=>{$('#sv').textContent=t};
+function save(k){if(k==='config'?cfgBad:bad.has(k)){sv('Not saved — please reload');return}dirty.add(k);sv('Saving…');clearTimeout(tm);tm=setTimeout(flush,600)}
+async function flush(){const ks=[...dirty];dirty.clear();try{for(const k of ks)await S.set(k,k==='config'?cfg:months[k]);sv(MODE==='cloud'?'All saved ✓':'Saved on this device');fileSave()}catch(e){ks.forEach(k=>dirty.add(k));sv('Save failed — retrying');tm=setTimeout(flush,4000)}}
+async function ensureMonth(k){if(months[k])return;try{months[k]=(await S.get(k))||{days:{}}}catch(e){months[k]={days:{}};bad.add(k)}}
+async function ensureRange(a,b){for(let k=mk(a);k<=mk(b);k=addM(k,1))await ensureMonth(k)}
+const peek=s=>months[mk(s)]?.days?.[s]||{};
+const has=s=>!!months[mk(s)]?.days?.[s];
+const rec=s=>{const m=months[mk(s)];return m.days[s]||(m.days[s]={})};
+
+/* ---------- period & rules ---------- */
+const curP=s=>cfg.hzOn===false?null:cfg.periods.find(p=>p.s<=s&&(p.e?s<=p.e:s<=TODAY()));
+const exc=s=>!!curP(s);
+function rule(key,s){const p=curP(s);if(!p)return null;return p.r?.[key]??cfg.hz?.[key]??'keep'}
+function hzA(key,s,base){const r=rule(key,s);if(!r||r==='keep')return base();if(r==='exc')return'exc';if(r==='skip')return'skip';const b=base();return b==='done'?'done':'opt'}
+function cycle(){const P=[...cfg.periods].sort((a,b)=>a.s.localeCompare(b.s));const cyc=[];for(let i=1;i<P.length;i++){const c=dd(P[i-1].s,P[i].s);if(c>14&&c<60)cyc.push(c)}
+ const len=P.filter(p=>p.e).map(p=>dd(p.s,p.e)+1);const c=cyc.length?Math.round(avg(cyc)):null,l=len.length?Math.round(avg(len)):null,last=P[P.length-1];
+ return{P,c,l,last,len:l||7,next:last?addD(last.s,c||28):null}}
+function ruleItems(){return[['pr','All namaz (fard & nafl)'],['qs','Surahs of the day'],['ls','Long surahs in parts'],['fast','Fasting'],['az-m','Morning azkar'],['az-e','Evening azkar'],['az-p','Azkar after namaz'],['az-s','Bedtime azkar'],...cfg.tasks.map(t=>['t-'+t.id,t.name])]}
+
+/* ---------- links from reminders ---------- */
+let pendingScroll=null;
+function uniqSlug(n){let b=slug(n)||'task',x=b,i=2;while(cfg.tasks.some(t=>t.slug===x))x=b+'-'+i++;return x}
+async function linkAction(h){const act=h.slice(0,2),key=h.slice(3),kind=key.split('-')[0],id=key.slice(kind.length+1);day=TODAY();await ensureMonth(mk(day));
+ let msg='',ok=true,done=false,target='k-'+key,v='today';const R=rec(day);
+ if(kind==='p'){const p=PR.find(x=>x.id===id);if(!p)ok=false;else if(act==='do'){if(['exc','skip'].includes(pState(p,day)))msg=p.n+' is excused today';else{const L=prL(p.id);L.s=L.s||'ontime';msg=p.n+' marked done ✓';done=true}}}
+ else if(kind==='az'){if(!AZW.some(x=>x[0]===id))ok=false;else if(act==='go'){v='azkar';azW=id;azEdit=false;target=null}else if(['exc','skip'].includes(azState(id,day)))msg='Excused today';else{R.az=R.az||{};const m=R.az[id]=R.az[id]||{};for(const a of azList(id))m[a.id]=a.n;msg=AZW.find(x=>x[0]===id)[1]+' azkar marked done ✓';done=true}}
+ else if(kind==='q'){const q=cfg.qs.find(x=>snum(x.name)===+id);if(!q)ok=false;else{if(q.after)target='k-p-'+q.after;if(act==='do'){if(['exc','skip'].includes(qState(q,day)))msg='Excused today';else{R.qs=R.qs||{};R.qs[q.id]=true;msg=q.name.replace(/^\d+\. /,'')+' marked done ✓';done=true}}}}
+ else if(kind==='l'){if(act==='do')msg='Enter today’s ayat below'}
+ else if(kind==='t'){const t=cfg.tasks.find(x=>x.slug===id)||cfg.tasks.find(x=>slug(x.cal)===id);if(!t)ok=false;else{target='k-t-'+t.slug;
+  if(act==='do'){if(['exc','skip'].includes(tState(t,day)))msg='Excused today';else if(t.type==='check'){R.t=R.t||{};R.t[t.id]='d';msg=t.name+' marked done ✓';done=true}else msg='Enter today’s '+(t.type==='text'?'entry':'amount')+' below'}}}
+ else ok=false;
+ if(done)save(mk(day));pendingScroll=ok?target:null;view=v;if(location.hash==='#'+v)render();else location.replace('#'+v);
+ setTimeout(()=>{if(!ok)toast('Couldn’t find that item in the app');else if(msg){if(done){lastRect={left:innerWidth/2,top:innerHeight/2,width:0,height:0};cheer(msg,1)}else toast(msg)}},300)}
+
+/* ---------- Google Calendar link ---------- */
+let syncing=false,calNote='';
+const PRK=['tahajjud','fajr namaz','ishraq','chasht','dhuhr namaz','asr namaz','maghrib namaz','isha namaz'];
+const AZK={'az-m':'morning azkar','az-e':'evening azkar','az-s':'bedtime azkar'};
+function hzDaysAhead(){const t=TODAY(),cy=cycle(),out=[];if(cfg.hzOn===false)return out;for(const p of cfg.periods){const pe=addD(p.s,cy.len-1),end=p.e||(pe>t?pe:addD(t,1));for(let s=p.s<t?t:p.s;s<=end&&out.length<21;s=addD(s,1))out.push([s,p])}return out}
+function evKeys(sum){const S=String(sum||'').toLowerCase(),keys=[];
+ if(PRK.some(k=>S.includes(k)))keys.push('pr');if(S.includes('surah al-kahf'))keys.push('qs');for(const k in AZK)if(S.includes(AZK[k]))keys.push(k);
+ for(const t of cfg.tasks){const c=String(t.cal||t.name).toLowerCase().trim();if(c&&S.includes(c))keys.push('t-'+t.id)}
+ if(S.includes(' in parts'))keys.push('ls');return keys}
+const RG=[['pr','Namaz'],['az','Azkar'],['qs','Surahs (Al-Kahf, long surahs)'],['tasks','Tasks']];
+const grpOf=k=>k==='pr'?'pr':k.startsWith('az-')?'az':k==='qs'||k==='ls'?'qs':'tasks';
+const remOn=keys=>{const R=cfg.rem||{};if(R.all===false)return false;return keys.every(k=>R[grpOf(k)]!==false&&!(k.startsWith('t-')&&R.off?.[k]))};
+function shouldMute(sum,p){const keys=evKeys(sum);
+ return keys.some(k=>{const r=p.r?.[k]??cfg.hz[k]??'keep';return r==='exc'||r==='skip'})}
+const evList=res=>{const p=res?.payload;return Array.isArray(p)?p:p?.events||p?.items||[]};
+const calErr=e=>({needs_reauth:'Google Calendar needs reconnecting (claude.ai → Settings → Connectors).',server_not_connected:'Google Calendar isn’t connected (claude.ai → Settings → Connectors).',approval_required:'The app needs your OK to use Google Calendar. Tap Update now and choose Allow.',not_in_manifest:'Google Calendar is turned off for this app. Tap Update now to allow it.',blocked_by_policy:'Google Calendar isn’t available to this app.'}[e?.code]||'Couldn’t reach Google Calendar just now. Try Update now later.');
+const FATAL=['needs_reauth','server_not_connected','approval_required','not_in_manifest','blocked_by_policy','not_granted','capability_disabled','held_export','selection_required'];
+async function upd(id,rem){try{await mcp.callTool(GC,'update_event',{eventId:id,useDefaultReminders:false,overrideReminders:rem,notificationLevel:'NONE'})}catch(e){if(FATAL.includes(e?.code))throw e}}
+async function syncCal(){if(!mcp||syncing||!ready)return;syncing=true;calNote='Updating your calendar…';render();
+ try{const want={},wantS={};cfg.mutedS=cfg.mutedS||{};for(const[s,p]of hzDaysAhead()){const res=await mcp.callTool(GC,'list_events',{startTime:s+'T00:00:00',endTime:addD(s,1)+'T00:00:00',pageSize:100,timeZone:'Asia/Karachi'});
+   for(const ev of evList(res))if(ev?.id&&ev.recurringEventId&&shouldMute(ev.summary,p)){want[ev.id]=s;wantS[ev.id]=ev.summary}}
+  cfg.muted=cfg.muted||{};const t=TODAY();let n=0;
+  for(const id in want)if(!cfg.muted[id]){await upd(id,[]);cfg.muted[id]=want[id];cfg.mutedS[id]=wantS[id];n++;calNote=`Muting reminders… ${n}`;const c=$('#calst');if(c)c.textContent=calNote}
+  for(const id of Object.keys(cfg.muted)){if(cfg.muted[id]<t){delete cfg.muted[id];continue}if(!want[id]){const ks=evKeys(cfg.mutedS[id]);if(!ks.length||remOn(ks))await upd(id,[{method:'popup',minutes:0}]);delete cfg.muted[id];delete cfg.mutedS[id]}}
+  cfg.calSync={at:t,n:Object.keys(cfg.muted).length,err:''}}
+ catch(e){cfg.calSync={at:TODAY(),n:Object.keys(cfg.muted||{}).length,err:calErr(e)}}
+ syncing=false;calNote='';save('config');render()}
+function calCard(){if(!mcp)return'';const c=cfg.calSync;
+ return`<div class="sec"><h2>Google Calendar</h2><button class="lk" data-act="calsync">Update now</button></div><div class="card"><p style="margin:0" id="calst">${esc(calNote||(c?.err?c.err:c?`${c.n} reminder${c.n===1?'':'s'} muted on your haiz days. Updated ${c.at===TODAY()?'today':fmtS(c.at)}.`:'When you mark haiz days, the app turns off those days’ namaz and other excused reminders in your Google Calendar, and turns them back on afterwards.'))}</p></div>`}
+const addMin=(tm,m)=>{const[h,mi]=tm.split(':').map(Number),x=h*60+mi+m,y=Math.min(x,23*60+59);return pad(Math.floor(y/60))+':'+pad(y%60)};
+function firstDue(t){for(let s=TODAY(),i=0;i<400;i++,s=addD(s,1))if(due(t,s))return s;return null}
+async function calCreate(t,key){if(!mcp||!t.time)return;key=key||'t-'+(t.slug||slug(t.name));const f=t.freq,BD=['SU','MO','TU','WE','TH','FR','SA'],ut=s=>s.replace(/-/g,'')+'T235959Z';
+ const rr=f.t==='days'?['RRULE:FREQ=WEEKLY;BYDAY='+f.d.map(i=>BD[i]).join(',')]:f.t==='every'?['RRULE:FREQ=DAILY;INTERVAL='+f.n]:f.t==='range'?[(f.d?.length?'RRULE:FREQ=WEEKLY;BYDAY='+f.d.map(i=>BD[i]).join(',')+';':'RRULE:FREQ=DAILY;')+'UNTIL='+ut(f.b)]:f.t==='daily'?['RRULE:FREQ=DAILY']:null;
+ const dates=f.t==='dates'?(f.d||[]).filter(s=>s>=TODAY()):[firstDue(t)];const ids=[];
+ try{for(const s of dates){if(!s)continue;const res=await mcp.callTool(GC,'create_event',{summary:t.name,startTime:`${s}T${t.time}:00`,endTime:`${s}T${addMin(t.time,15)}:00`,timeZone:'Asia/Karachi',...(rr?{recurrenceData:rr}:{}),overrideReminders:[{method:'popup',minutes:0}],availability:'AVAILABILITY_FREE',description:linksHTML(key,'From your Daily routine app.')});const id=res?.payload?.id;if(id)ids.push(id)}
+  t.calIds=[...(t.calIds||[]),...ids];t.cal=t.name;save('config');toast('Reminder added to Google Calendar')}
+ catch(e){toast(calErr(e))}}
+function remCard(){const R=cfg.rem||{},all=R.all!==false;
+ return`<div class="sec"><h2>Phone reminders</h2></div><div class="card"><label class="cb" style="font-weight:900"><input type="checkbox" data-rem="all"${all?' checked':''}${remBusy?' disabled':''}> Google Calendar reminders</label>
+ <div style="margin:6px 0 0 26px;display:grid;gap:4px${all?'':';opacity:.45'}">${RG.map(([g,l])=>`<label class="cb"><input type="checkbox" data-rem="${g}"${R[g]!==false?' checked':''}${!all||remBusy?' disabled':''}> ${l}</label>`).join('')}</div>
+ <p class="muted" style="margin-bottom:0" id="remst">${esc(remNote||'Turn reminders off and your phone stays quiet; the events stay in your calendar. Turn them back on any time. Single tasks can be switched in their Edit screen.')}</p></div>`}
+let remBusy=false,remNote='';
+async function setRem(match,on){if(!mcp)return;remBusy=true;remNote=(on?'Turning reminders on…':'Turning reminders off…');render();
+ try{const t=TODAY(),masters={};for(let i=0;i<7;i++){const s=addD(t,i);const res=await mcp.callTool(GC,'list_events',{startTime:s+'T00:00:00',endTime:addD(s,1)+'T00:00:00',pageSize:100,timeZone:'Asia/Karachi'});
+   for(const ev of evList(res)){const ks=evKeys(ev.summary);if(ev.recurringEventId&&ks.some(match))masters[ev.recurringEventId]=ks}}
+  for(const t2 of cfg.tasks)if(match('t-'+t2.id))for(const id of t2.calIds||[])masters[id]=['t-'+t2.id];
+  let n=0;for(const id in masters){if(on&&!remOn(masters[id]))continue;await upd(id,on?[{method:'popup',minutes:0}]:[]);n++;const el=$('#remst');if(el)el.textContent=`${on?'Turning on':'Turning off'}… ${n}`}
+  remNote=`${n} reminder${n===1?'':'s'} turned ${on?'on':'off'}.`;toast(remNote)}
+ catch(e){remNote=calErr(e)}remBusy=false;save('config');render()}
+async function calDelete(t){if(!mcp||!t?.calIds?.length)return;for(const id of t.calIds){try{await mcp.callTool(GC,'delete_event',{eventId:id})}catch(e){}}}
+
+/* ---------- trackers ---------- */
+function due(t,s){const f=t.freq||DAILY;if(f.t==='days')return(f.d||[]).includes(pd(s).getDay());
+ if(f.t==='dates')return(f.d||[]).includes(s);
+ if(f.t==='range')return s>=f.a&&s<=f.b&&(!f.d?.length||f.d.includes(pd(s).getDay()));
+ if(f.t==='every'){const n=dd(f.from||cfg.since,s);return n>=0&&n%Math.max(1,f.n||1)===0}return true}
+const qDue=(q,s)=>!q.d||q.d.includes(pd(s).getDay());
+const azList=(w,pr)=>cfg.az.filter(a=>w==='m'||w==='e'?a.w==='b'||a.w===w:a.w===w&&(w!=='p'||!a.only||!pr||a.only.includes(pr)));
+const azKey=(w,pr)=>w==='p'?'p_'+pr:w;
+const azCount=(r,w,pr)=>azList(w,pr).filter(a=>(r.az?.[azKey(w,pr)]?.[a.id]||0)>=a.n).length;
+const azFull=(r,w,pr)=>{const n=azList(w,pr).length;return n>0&&azCount(r,w,pr)===n};
+const miss=s=>has(s)?'miss':'none';
+function pState(p,s){return hzA('pr',s,()=>{const v=peek(s).p?.[p.id]?.s;return v==='ontime'||v==='late'?'done':v==='qaza'?'part':v==='missed'?'miss':miss(s)})}
+function azState(w,s){return hzA('az-'+w,s,()=>{const r=peek(s);if(w==='p'){const c=FARD.filter(p=>azFull(r,'p',p.id)).length;return c===5?'done':c?'part':miss(s)}
+ const c=azCount(r,w),n=azList(w).length;return n&&c===n?'done':c?'part':miss(s)})}
+function qState(q,s){if(!qDue(q,s))return'off';return hzA('qs',s,()=>peek(s).qs?.[q.id]?'done':miss(s))}
+function tVal(t,r){if(t.L){const x=r.ls?.[t.L.id];return x?.b?Math.max(0,x.b-(x.a||1)+1):0}return t.type==='num'?(r.v?.[t.id]??null):t.type==='quran'?(+r.q?.[t.id]?.a||0):t.type==='text'?(r.x?.[t.id]||''):(r.t?.[t.id]==='d'?1:0)}
+function tState(t,s){if(!due(t,s))return'off';const r=peek(s);if(r.t?.[t.id]==='s')return'skip';
+ return hzA('t-'+t.id,s,()=>{const v=tVal(t,r);
+  if(t.type==='num'){if(v==null)return miss(s);if(!t.target||t.mode==='log')return'done';return(t.mode==='max'?v<=t.target:v>=t.target)?'done':'part'}
+  return v?'done':miss(s)})}
+function lsState(L,s){if(L.freq&&!due(L,s))return peek(s).ls?.[L.id]?.b?'done':'off';return hzA('ls',s,()=>peek(s).ls?.[L.id]?.b?'done':has(s)?'miss':'none')}
+function fastSug(s){const h=hp(s),P=cfg.fplan,dw=pd(s).getDay();
+ if(h.m===9)return['ramadan','Ramadan fast',1];
+ if(P.dates?.[s])return[P.dates[s],FT[P.dates[s]]+' fast (planned)',1];
+ if(P.sunnah!==false){if(h.m===12&&h.d===9)return['arafah','Day of Arafah · sunnah fast',0];if(h.m===1&&(h.d===9||h.d===10))return['ashura','Ashura · sunnah fast',0];if(h.m===10&&h.d>=2)return['shawwal','Six of Shawwal · sunnah fast',0]}
+ if(h.d>=13&&h.d<=15&&(P.bid||P.sunnah!==false))return['bid',`Ayyam al-Bid (${h.d}th) · sunnah fast`,P.bid?1:0];
+ if(dw===1||dw===4)return['mt',(dw===1?'Monday':'Thursday')+' · sunnah fast',P.mt?1:0];
+ return null}
+function fState(s){const f=cfg.fasts[s],g=fastSug(s);if(!f&&!(g&&g[2]))return'off';
+ return hzA('fast',s,()=>f?(f.s==='broken'?'miss':'done'):has(s)?'miss':'none')}
+function qazaOwed(){const t=TODAY();let n=+cfg.fplan.adj||0;
+ for(const p of cfg.periods){const end=p.e||t;for(let s=p.s;s<=end&&s<=t;s=addD(s,1))if(hp(s).m===9&&cfg.fasts[s]?.s!=='done')n++}
+ for(const s in cfg.fasts){const f=cfg.fasts[s];if(f.k==='ramadan'&&f.s==='broken')n++;if(f.k==='qaza'&&f.s!=='broken'&&s<=t)n--}
+ return Math.max(0,n)}
+const FLAME='<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg>';
+const GRIP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
+let TRC=null;const trk=k=>(TRC||(TRC=Object.fromEntries(trackers().map(x=>[x.k,x]))))[k];
+const curStreak=k=>{const tr=trk(k);return tr?streaks(tr,cfg.since,TODAY()):{cur:0,best:0}};
+const stk=k=>cfg.streaks?.includes(k)&&trk(k)?`<span class="pill stk" title="Current streak">${FLAME}${curStreak(k).cur} day${curStreak(k).cur===1?'':'s'}</span>`:'';
+const TDEF=['c:Learning & work','dz','c:Scheduled','ad','nz','az','c:Deen','qz','c:Health','c:Home','fz','c:Me'];
+const blk=(k,html)=>`<section data-dk="${esc(k)}">${html.replace('<div class="sec">',`<div class="sec"><button class="grip" data-grip aria-label="Move this card (drag, or use arrow keys)" title="Drag to move">${GRIP}</button>`)}</section>`;
+function trackers(){return[
+ ...PR.map(p=>({k:'p-'+p.id,name:p.n,grp:'Namaz',sc:!p.nf,st:s=>pState(p,s)})),
+ {k:'all5',name:'All 5 fard prayers',grp:'Namaz',sc:0,st:s=>{const r=rule('pr',s);if(r==='exc'||r==='skip')return'exc';return FARD.every(p=>pState(p,s)==='done')?'done':miss(s)}},
+ {k:'fast',name:'Fasting',grp:'Fasting',sc:1,st:fState},
+ ...cfg.longs.map(L=>({k:'l-'+L.id,name:SURAHS[L.n-1]+' in parts',grp:'Quran',sc:!!L.freq,st:s=>lsState(L,s),L})),
+ ...AZW.map(([w,l])=>({k:'az-'+w,name:l+' azkar',grp:'Azkar',sc:1,st:s=>azState(w,s)})),
+ ...cfg.qs.map(q=>({k:'q-'+q.id,name:q.name.replace(/^\d+\. /,'')+(q.after?' (after '+PR.find(p=>p.id===q.after)?.n+')':''),grp:'Surahs of the day',sc:1,st:s=>qState(q,s)})),
+ ...cfg.tasks.map(t=>({k:'t-'+t.id,name:t.name,grp:t.cat,sc:!t.opt,st:s=>tState(t,s),t}))]}
+const stOf=(tr,s)=>s>TODAY()?'future':tr.st(s);
+const SKIPS=['off','exc','skip','opt','future'];
+function score(s){if(!has(s)||s>TODAY())return null;let tot=0,got=0;
+ for(const tr of trackers()){if(!tr.sc)continue;const st=tr.st(s);if(SKIPS.includes(st))continue;tot++;got+=st==='done'?1:st==='part'?.5:0}
+ return tot?got/tot:null}
+function rate(tr,days){let n=0,d=0;for(const s of days){const st=stOf(tr,s);if(st==='done'||st==='part'||st==='miss'){n++;d+=st==='done'?1:st==='part'?.5:0}}return n?d/n:null}
+function streaks(tr,from,to){let cur=0,best=0,run=0;for(let s=from;s<=to;s=addD(s,1)){const st=stOf(tr,s);if(st==='done'){run++;best=Math.max(best,run)}else if(st==='part'||st==='miss'||st==='none')run=0}
+ for(let s=stOf(tr,to)==='done'?to:addD(to,-1);s>=from;s=addD(s,-1)){const st=stOf(tr,s);if(st==='done')cur++;else if(SKIPS.includes(st))continue;else break}return{cur,best}}
+const clsOf=st=>({done:'d',part:'p',exc:'x',skip:'s',opt:'o'}[st]||'');
+
+/* ---------- views ---------- */
+let view='today',day=TODAY(),azW=(h=>h<12?'m':h<19?'e':'s')(new Date().getHours()),azP='fajr',azEdit=false,openPr=null,openProj=new Set(),openIt=new Set(),openCr=new Set(),planTab='p',det=null,detMode='m',detM=mk(TODAY()),detY=TODAY().slice(0,4),perM=mk(TODAY());
+const TABS=[['today','Today','<path d="M4 6h16M4 12h16M4 18h10"/>'],['azkar','Azkar','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],['plan','Plans','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'],['period','Period','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'],['progress','Progress','<path d="M5 20V11M12 20V5M19 20v-6"/>'],['setup','Setup','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>']];
+function tabs(){const v=view==='detail'?'progress':view,TB=cfg?.hzOn===false?TABS.filter(t=>t[0]!=='period'):TABS;$('#tabs').style.setProperty('--n',TB.length);$('#tabs').innerHTML=TB.map(([id,l,p])=>`<a href="#${id}" class="${v===id?'on':''}"${v===id?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</a>`).join('')}
+function banner(){let b='';if(MODE!=='cloud')b+=`<div class="banner">${OWNER?'Saving on this device only. Open the app from your Claude link while signed in to keep your data safe across devices.':'Your entries are saved privately in this browser on this device. Nobody else, including the person who shared this app, can see them.'}</div>`;
+ if(cfgBad||bad.size)b+=`<div class="banner">Some data couldn’t be loaded, so changes to it won’t be saved. Please reload.</div>`;return b}
+function greet(){const h=new Date().getHours();$('#greet').textContent='Assalamu alaikum · '+(h<5?'a peaceful night':h<12?'good morning':h<17?'good afternoon':h<20?'good evening':'rest well tonight')}
+const motto=sc=>sc==null||sc===0?'Bismillah, let’s begin':sc<.5?'Good start, keep going':sc<1?'Almost there!':'MashaAllah, all done!';
+const ringSVG=(p,id='')=>`<div class="ring"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" ${id?`id="${id}R"`:''} cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="${326.7*(1-(p||0))}"/></svg><b ${id?`id="${id}N"`:''}>${Math.round((p||0)*100)}%</b></div>`;
+
+function hzBar(){const per=curP(day),cy=cycle();
+ if(per){const n=dd(per.s,day)+1,end=addD(per.s,cy.len-1);return`<button class="hz" data-act="hzbar"><span><b>Haiz day ${n}</b> · since ${fmtS(per.s)}${per.e?` · ended ${fmtS(per.e)}`:` · expected to end ~${fmtS(end)}`}.<br><small>Tap here when it ends.</small></span></button>`}
+ return`<div class="hz off"><span>${cy.next&&cy.next>=day?`Next period expected around <b>${fmtS(cy.next)}</b>${cy.c?'':' (estimate)'}.`:'Period tracker is ready.'}</span><button class="btn sm ghost" data-act="hzstart">Period started</button></div>`}
+
+function vToday(){const r=peek(day),sc=score(day),isT=day===TODAY(),prRule=rule('pr',day);
+ let h=banner()+`<div class="dnav"><button class="ic" data-act="dprev" aria-label="Previous day">‹</button><div class="t"><b>${isT?'Today · ':''}${fmtD(day)}</b><span>${esc(hijri(day))}</span></div><button class="ic" data-act="dnext" aria-label="Next day">›</button></div>
+ ${isT?'':'<p style="text-align:center;margin:-6px 0 12px"><button class="lk" data-act="dtoday">Back to today</button></p>'}
+ <div class="card"><div class="hero">${ringSVG(sc,'sc')}<div><h3 id="scM">${motto(sc)}</h3><div class="muted" style="margin-top:6px">${isT?'Today’s':'This day’s'} routine. ${cfg.hzOn===false?'Skipped':'Excused, skipped'} and optional items don’t count against you.</div></div></div>${cfg.hzOn===false?'':hzBar()}</div>`;
+
+ const fd=FARD.filter(p=>pState(p,day)==='done').length;
+ let nz=`<div class="sec"><h2>Namaz</h2>${stk('all5')}<small>${prRule&&prRule!=='keep'?RULES.find(x=>x[0]===prRule)[1]+' (haiz)':fd+' of 5 fard prayed'}</small></div><div class="card">`;
+ for(const p of PR){const L=r.p?.[p.id]||{},opts=p.nf?NST:FST,u=L.u||p.u.map(([k,n])=>({k,n,r:[]})),tot=u.reduce((a,x)=>a+x.n,0),st=pState(p,day),hide=st==='exc'||st==='skip';
+  const qs=cfg.qs.filter(q=>q.after===p.id&&qDue(q,day)),qx=['exc','skip'].includes(rule('qs',day));
+  nz+=`<div class="pr" id="k-p-${p.id}"><div class="prh"><b>${p.n}</b>${stk('p-'+p.id)}<span class="pill${hide?' ex':''}">${hide?(st==='exc'?'Excused':'Skipped'):p.nf?'Nafl':'Fard'}</span></div>
+  ${hide?'':`<div class="chips">${opts.map(([v,l])=>`<button class="chip${L.s===v?' on'+(v==='missed'?' bad':v==='ontime'?' good':''):''}" data-act="ps" data-p="${p.id}" data-v="${v}" aria-pressed="${L.s===v}">${l}</button>`).join('')}
+  <button class="lk" data-act="pu" data-p="${p.id}" aria-expanded="${openPr===p.id}">${openPr===p.id?'Hide':'Rakats & surahs'} · ${tot}</button></div>`}
+  ${qs.length&&!qx?`<div class="chips">${qs.map(q=>`<button class="chip${r.qs?.[q.id]?' on good':''}" data-act="qk" data-id="${q.id}" aria-pressed="${!!r.qs?.[q.id]}">${r.qs?.[q.id]?'✓ ':''}After ${p.n}: ${esc(q.name.replace(/^\d+\. /,''))}</button>`).join('')}</div>`:''}
+  ${openPr===p.id&&!hide?`<div class="units">${u.map((x,i)=>`<div class="unit"><div class="uh"><span>${esc(x.k)} · ${x.n} rakat${x.n>1?'s':''}</span><button class="ic" data-act="ud" data-p="${p.id}" data-i="${i}" aria-label="One less rakat">−</button><button class="ic" data-act="ui" data-p="${p.id}" data-i="${i}" aria-label="One more rakat">+</button><button class="ic" data-act="ux" data-p="${p.id}" data-i="${i}" aria-label="Remove">×</button></div>
+   <div class="rk">${Array.from({length:x.n},(_,j)=>x.k==='Fard'&&j>=2?`<label>Rakat ${j+1}<span class="fo">Al-Fatiha only</span></label>`:`<label>Rakat ${j+1}<input list="surahs" placeholder="Surah" value="${esc(x.r?.[j]||'')}" data-in="sr" data-p="${p.id}" data-i="${i}" data-j="${j}"></label>`).join('')}</div></div>`).join('')}
+   <div class="chips">${['Sunnah','Fard','Witr','Nafl'].map(k=>`<button class="chip" data-act="ua" data-p="${p.id}" data-k="${k}">+ ${k}</button>`).join('')}</div></div>`:''}</div>`}
+ nz+=`</div>`;
+
+ const fz=cfg.hzOn===false&&!cfg.fasts[day]&&!fastSug(day)?'':fastCard();
+ const qT=cfg.tasks.filter(t=>t.type==='quran'&&due(t,day)),qO=cfg.qs.filter(q=>!q.after&&qDue(q,day));
+ let qz='';if(qT.length||qO.length||cfg.longs.length){qz+=`<div class="sec"><h2>Quran</h2></div><div class="card">${qT.map(t=>trow(t,r)).join('')}${cfg.longs.map(L=>lsRow(L,r)).join('')}
+  ${qO.map(q=>{const st=qState(q,day),x=st==='exc'||st==='skip';return`<div class="row c ${clsOf(st)}" id="k-q-${snum(q.name)}"><button class="ck" data-act="qk" data-id="${q.id}" aria-label="Mark read" ${x?'disabled':''}>${TICK}</button><div class="tx"><b>${esc(q.name)}</b><small>Surah of the day${q.d?' · '+q.d.map(d=>DAYS[d]).join(', '):''}</small></div>${x?`<span class="pill ex">${st==='exc'?'Excused':'Skipped'}</span>`:''}</div>`}).join('')}</div>`}
+
+ const az=`<div class="sec"><h2>Azkar</h2></div><div class="card">${AZW.map(([w,l])=>{const st=azState(w,day);let sub;
+  if(w==='p'){sub=FARD.filter(p=>azFull(r,'p',p.id)).length+' of 5 prayers'}else sub=azCount(r,w)+' of '+azList(w).length+' complete';
+  if(st==='exc'||st==='skip')sub=st==='exc'?'Excused':'Skipped';
+  return`<div class="row ${clsOf(st)}" id="k-az-${w}"><a class="ck" href="#azkar" data-act="azgo" data-w="${w}" aria-label="Open">${TICK}</a><div class="tx"><b>${l} azkar</b><small>${sub}</small></div>${stk('az-'+w)}<a class="lk" href="#azkar" data-act="azgo" data-w="${w}">Open</a></div>`}).join('')}</div>`;
+
+ const dueT=cfg.tasks.filter(t=>t.type!=='quran'&&due(t,day)),other=cfg.tasks.filter(t=>!due(t,day)&&!['dates','range'].includes(t.freq?.t));
+ const cs={};for(const c of [...new Set(cfg.tasks.map(t=>t.cat))]){const L=dueT.filter(t=>t.cat===c);if(!L.length)continue;
+  cs[c]=`<div class="sec"><h2>${esc(c)}</h2><small>${L.filter(t=>tState(t,day)==='done').length}/${L.length}</small><button class="lk" data-act="tnew" data-cat="${esc(c)}" aria-label="Add a task to ${esc(c)}">+ Add</button></div><div class="card">${L.map(t=>trow(t,r)).join('')}</div>`}
+ const items=[];for(const p of cfg.projects)for(const it of p.items)if(!it.done&&it.due&&it.due<=day)items.push([p,it]);
+ let dz='';if(items.length)dz=`<div class="sec"><h2>Due from your plans</h2></div><div class="card">${items.map(([p,it])=>`<div class="row c"><button class="ck" data-act="it" data-p="${p.id}" data-id="${it.id}" aria-label="Mark done">${TICK}</button><div class="tx"><b>${esc(it.t)}</b><small>${esc(p.name)} · ${it.due<day?'<span style="color:var(--acc)">overdue · </span>':''}${fmtD(it.due)}</small></div></div>`).join('')}</div>`;
+ const ad=`<div class="sec"><h2>Add a task for ${day===TODAY()?'today':fmtS(day)}</h2></div><form class="card" data-form="qadd" style="display:grid;gap:8px"><div class="addf" style="margin:0"><input name="t" placeholder="e.g. Doctor appointment, call Ammi" aria-label="Task name" required><input type="time" name="time" aria-label="Time" style="width:auto"><button class="btn sm">Add</button></div>
+  ${mcp?'<label class="cb muted"><input type="checkbox" name="gcal" checked> Also remind me in Google Calendar (needs a time)</label>':''}<p class="muted" style="margin:0">For tasks on several dates or a date range, use Setup → Routine tasks → Add.</p></form>`;
+ let ot='';if(other.length)ot=`<details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:44px;font-weight:700">Not scheduled today (${other.length}) — you can still log them</summary><div class="card" style="margin-top:8px">${other.map(t=>trow(t,r,1)).join('')}</div></details>`;
+ const B={dz,ad,nz,az,qz,fz};for(const c in cs)B['c:'+c]=cs[c];const O=cfg.order||[];
+ const ord=[...O.filter(k=>B[k]),...TDEF.filter(k=>B[k]&&!O.includes(k)),...Object.keys(B).filter(k=>B[k]&&!TDEF.includes(k)&&!O.includes(k))];
+ h+=`<div data-list="today">${ord.map(k=>blk(k,B[k])).join('')}</div><p class="muted" style="text-align:center;margin-top:14px">Hold the dotted handle next to any heading and drag to rearrange.</p>`;
+ return h+ot}
+function lsRow(L,r){const tot=AYAH[L.n-1],x=r.ls?.[L.id]||{},st=lsState(L,day),ex=st==='exc'||st==='skip',nx=L.at+1>tot?1:L.at+1;
+ return`<div class="row ${clsOf(st)}" id="k-l-${L.n}"><span class="ck" aria-hidden="true">${TICK}</span><div class="tx"><b>${esc(SURAHS[L.n-1])} in parts</b><small>${L.freq?freqTxt(L)+(L.time?' · '+esc(L.time):'')+' · ':''}${L.at} of ${tot} ayat done${L.rounds?` · completed ${L.rounds}×`:''}${ex?'':` · continue from ayah ${nx}`}</small>${stk('l-'+L.id)}<div class="bt" style="margin-top:6px;height:8px"><i style="width:${L.at/tot*100}%"></i></div>
+ ${ex?'':`<div class="inl"><span class="muted">Today: ayah</span><input type="number" inputmode="numeric" min="1" max="${tot}" value="${esc(x.a??nx)}" data-in="la" data-id="${L.id}" aria-label="From ayah" style="width:80px"><span class="muted">to</span><input type="number" inputmode="numeric" min="1" max="${tot}" value="${esc(x.b??'')}" placeholder="?" data-in="lb" data-id="${L.id}" aria-label="To ayah" style="width:80px"></div>`}</div>${ex?`<span class="pill ex">${st==='exc'?'Excused':'Skipped'}</span>`:''}</div>`}
+function fastCard(){const s=day,f=cfg.fasts[s],g=fastSug(s),st=fState(s),ex=st==='exc'||st==='skip',ow=qazaOwed();
+ let h=`<div class="sec"><h2>Fasting</h2>${stk('fast')}${ow?`<small>${ow} qaza fast${ow>1?'s':''} to make up</small>`:''}</div><div class="card">`;
+ if(ex)return h+`<div class="row x"><span class="ck" aria-hidden="true">${TICK}</span><div class="tx"><b>${g?esc(g[1]):'Fasting'}</b><small>Excused during haiz${g?.[0]==='ramadan'?' · counted as a qaza to make up later':''}</small></div><span class="pill ex">Excused</span></div></div>`;
+ if(f)h+=`<div class="row ${f.s==='broken'?'':'d'}"><span class="ck" aria-hidden="true">${TICK}</span><div class="tx"><b>Fasting · ${esc(FT[f.k]||'Nafl')}</b><small>${f.s==='broken'?'Fast was broken':s<TODAY()||f.s==='done'?'Completed, MashaAllah':'May Allah accept it'}</small>
+  <div class="inl"><select data-in="ftype" aria-label="Type of fast">${Object.entries(FT).map(([k,l])=>`<option value="${k}"${f.k===k?' selected':''}>${l}</option>`).join('')}</select><button class="chip${f.s==='broken'?' on bad':''}" data-act="fbroke">${f.s==='broken'?'Broken · undo':'I broke it'}</button><button class="lk" data-act="fcancel">Not fasting</button></div></div></div>`;
+ else h+=`<div class="row"><span class="ck" aria-hidden="true">${TICK}</span><div class="tx"><b>${g?esc(g[1]):'Are you fasting?'}</b><small>${g?(g[2]?'Planned for today':'Optional sunnah'):'Log a nafl, qaza or any other fast'}</small><div class="chips"><button class="btn sm" data-act="fstart" data-k="${g?g[0]:'nafl'}">I’m fasting${g?'':' (nafl)'}</button>${ow&&g?.[0]!=='ramadan'?`<button class="chip" data-act="fstart" data-k="qaza">Qaza fast</button>`:''}</div></div></div>`;
+ return h+'</div>'}
+function trow(t,r,off){const st=off?(peek(day).t?.[t.id]==='d'?'done':''):tState(t,day),x=st==='exc'||(st==='skip'&&r.t?.[t.id]!=='s'),sk=r.t?.[t.id]==='s',v=tVal(t,r);
+ const meta=[t.time,t.note].filter(Boolean).map(esc).join(' · ');
+ const tail=x?`<span class="pill ex">${st==='exc'?'Excused':'Skipped (haiz)'}</span>`:st==='opt'?'<span class="pill">Optional today</span>':sk?`<button class="lk" data-act="sk" data-id="${t.id}">Skipped · undo</button>`:st==='done'||t.type==='text'?'':`<button class="lk" data-act="sk" data-id="${t.id}">Skip</button>`;
+ const mark=t.type==='check'?`<button class="ck" data-act="tk" data-id="${t.id}" aria-label="Mark ${esc(t.name)} done" ${x?'disabled':''}>${TICK}</button>`:`<span class="ck" aria-hidden="true">${TICK}</span>`;
+ let body='';
+ if(!x&&!sk){
+  if(t.type==='num'){const tg=t.target?` · goal ${t.mode==='max'?'under':'at least'} ${t.target} ${esc(t.unit)}`:'';
+   body=t.acc?`<small>Total: <b>${v??0}</b> ${esc(t.unit)}${tg}</small><div class="inl"><input type="number" inputmode="decimal" step="any" placeholder="+ amount" data-in="na" aria-label="Amount to add"><button class="btn sm" data-act="nadd" data-id="${t.id}">Add</button>${v!=null?`<button class="lk" data-act="nclr" data-id="${t.id}">Clear</button>`:''}</div>`
+   :`<div class="inl"><input type="number" inputmode="decimal" step="any" value="${v??''}" data-in="nv" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="muted">${esc(t.unit)}${tg}</span></div>`}
+  if(t.type==='quran'){const q=r.q?.[t.id]||{};body=`<div class="inl"><input type="number" inputmode="decimal" step="any" placeholder="0" value="${esc(q.a??'')}" data-in="qa" data-id="${t.id}" aria-label="Amount read"><select data-in="qu" data-id="${t.id}" aria-label="Unit">${['pages','ayat','ruku'].map(u=>`<option${(q.u||t.unit)===u?' selected':''}>${u}</option>`).join('')}</select></div>
+   <div class="inl"><input list="surahs" placeholder="Reached surah…" value="${esc(q.r||'')}" data-in="qr" data-id="${t.id}" aria-label="Reached surah"><input type="number" inputmode="numeric" placeholder="Ayah" value="${esc(q.y??'')}" data-in="qy" data-id="${t.id}" aria-label="Ayah number"></div>`}
+  if(t.type==='text')body=`<textarea rows="3" placeholder="Let it out… only you can see this." data-in="tx" data-id="${t.id}" aria-label="${esc(t.name)}">${esc(v)}</textarea>`}
+ return`<div class="row ${t.type==='check'?'c ':''}${clsOf(st)}"${off?'':` id="k-t-${esc(t.slug||'')}"`}>${mark}<div class="tx"><b>${esc(t.name)}</b>${meta?`<small>${meta}</small>`:''}${body}</div>${off?'':stk('t-'+t.id)}${tail}</div>`}
+
+function vAzkar(){const r=peek(day),L=azList(azW,azP),key=azKey(azW,azP),c=azCount(r,azW,azP),st=azState(azW,day);
+ let h=banner()+`<div class="seg">${AZW.map(([w,l])=>`<button class="${azW===w?'on':''}" data-act="azw" data-w="${w}">${l}</button>`).join('')}</div>`;
+ if(azW==='p')h+=`<div class="chips" style="margin:-4px 0 14px">${FARD.map(p=>`<button class="chip${azP===p.id?' on':''}${azFull(r,'p',p.id)?' good on':''}" data-act="azp" data-p="${p.id}">${azFull(r,'p',p.id)?'✓ ':''}${p.n}</button>`).join('')}</div>`;
+ h+=`<div class="card" style="margin-bottom:14px"><div class="hero">${ringSVG(L.length?c/L.length:0)}<div><h3>${AZW.find(x=>x[0]===azW)[1]} azkar${azW==='p'?' · '+PR.find(p=>p.id===azP).n:''}</h3><div class="muted" style="margin-top:4px">${c} of ${L.length} complete · ${day===TODAY()?'today':fmtD(day)}${st==='exc'?' · excused (haiz)':''}</div>
+  <div class="chips"><button class="chip${azEdit?' on':''}" data-act="azedit">${azEdit?'Done editing':'Edit list'}</button>${azEdit?`<button class="chip" data-act="anew">+ Add dhikr</button>`:''}</div></div></div></div>`;
+ h+=L.map((a,i)=>{const n=r.az?.[key]?.[a.id]||0,dn=n>=a.n;return`<div class="dz${dn?' done':''}" ${azEdit?'':`role="button" tabindex="0" data-act="dz" data-id="${a.id}"`}><div class="ar" dir="rtl" lang="ar">${esc(a.ar)}</div><p class="en">${esc(a.en)}</p>${a.src?`<div class="src">${esc(a.src)}</div>`:''}
+  ${azEdit?`<div class="azed"><span class="muted" style="margin-right:auto;align-self:center">${a.n}×</span><button class="ic" data-act="aup" data-id="${a.id}" aria-label="Move up">↑</button><button class="ic" data-act="adn" data-id="${a.id}" aria-label="Move down">↓</button><button class="btn sm ghost" data-act="aedit" data-id="${a.id}">Edit</button></div>`
+  :`<div class="cnt"><b data-cnt="${a.id}">${Math.min(n,a.n)}<span style="font-size:16px;opacity:.7">/${a.n}</span></b><div class="bt"><i style="width:${Math.min(1,n/a.n)*100}%"></i></div>${n?`<button class="lk" style="color:inherit" data-act="dzr" data-id="${a.id}">Reset</button>`:''}</div>`}</div>`}).join('');
+ return h+`<p class="muted">From your Daily Adhkār booklet. Tap a card each time you recite it.</p>`}
+
+const BL={};const blobSrc=id=>{if(BL[id])return BL[id];if(BL[id]===undefined){BL[id]=null;bdb('get',id).then(b=>{if(b){BL[id]=URL.createObjectURL(b);render()}}).catch(()=>{})}return''};
+function attHTML(files,o){return`<div class="att">${(files||[]).map(f=>{const u=blobSrc(f.id);return f.ct?.startsWith('image/')?`<span class="f"><a href="${u}" target="_blank" rel="noopener" style="padding:0;background:none"><img src="${u}" alt="${esc(f.name)}"></a><button class="x" data-act="fx" data-o="${o}" data-id="${esc(f.id)}" aria-label="Remove ${esc(f.name)}">×</button></span>`
+ :`<span class="f"><a href="${u}" target="_blank" rel="noopener" style="padding:0;background:none">${esc(f.name)}</a><button class="x" data-act="fx" data-o="${o}" data-id="${esc(f.id)}" aria-label="Remove ${esc(f.name)}">×</button></span>`}).join('')}
+ ${assets?`<button class="btn sm ghost" data-act="fadd" data-o="${o}">+ Attach file or photo</button>`:''}</div>`}
+const linkHTML=(links,o)=>`<div class="att">${(links||[]).map((l,i)=>{const u=safeUrl(l.url);const yt=/youtu\.?be/.test(u);return`<span class="f">${yt?'<span class="pill" style="background:#ff4b4b;color:#fff">YouTube</span>':''}${u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="padding:0;background:none">${esc(l.t||u)}</a>`:esc(l.t)}<button class="x" data-act="lx" data-o="${o}" data-i="${i}" aria-label="Remove link">×</button></span>`}).join('')}</div>
+ <form class="addf two2" data-form="ladd" data-o="${o}"><input name="t" placeholder="Title (optional)" aria-label="Link title" style="grid-column:1/-1"><input name="url" type="text" inputmode="url" autocomplete="off" placeholder="Paste a YouTube or web link" aria-label="Link" required><button class="btn sm">Add</button></form>`;
+
+function vPlan(){let h=banner()+`<div class="seg"><button class="${planTab==='p'?'on':''}" data-act="ptab" data-v="p">Courses & projects</button><button class="${planTab==='c'?'on':''}" data-act="ptab" data-v="c">Crochet studio</button></div>`;
+ if(planTab==='c')return h+vCrochet();
+ h+=`<div class="sec" style="margin-top:4px"><h2>Courses & projects</h2><button class="btn sm" data-act="pnew">+ New</button></div><div data-list="proj">`;
+ for(const p of cfg.projects){const n=p.items.length,prog=n?p.items.reduce((a,i)=>a+(i.done?1:i.subs?.length?i.subs.filter(s=>s.done).length/i.subs.length:0),0)/n:0,d=p.items.filter(i=>i.done).length,op=openProj.has(p.id);
+  let dl='';if(p.deadline){const left=dd(TODAY(),p.deadline);dl=`<span class="dl${left<0?' late':''}">${left<0?`${-left}d overdue`:left===0?'Due today':`${left}d left`}</span>`}
+  h+=`<div class="card proj" data-dk="${p.id}"><div class="ph"><button class="grip" data-grip aria-label="Move this project">${GRIP}</button><h3>${esc(p.name)}</h3>${dl}<button class="lk" data-act="pedit" data-p="${p.id}">Edit</button></div>
+  <div class="muted">${esc(p.cat)}${p.deadline?' · deadline '+fmtD(p.deadline):''}${p.note?' · '+esc(p.note):''}${(p.links?.length||p.files?.length)?` · ${(p.links?.length||0)+(p.files?.length||0)} attached`:''}</div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><div class="bt" style="flex:1"><i style="width:${prog*100}%"></i></div><b style="font-size:14px">${d}/${n}</b></div>
+  <button class="lk" data-act="ptog" data-p="${p.id}" aria-expanded="${op}" style="padding-left:0">${op?'Hide':'Open steps, links & files'}</button>
+  ${op?`<div>${p.items.map(it=>itemHTML(p,it)).join('')||'<p class="muted">No steps yet. Break it into small chunks below.</p>'}
+   <form class="addf" data-form="iadd" data-p="${p.id}"><input name="t" placeholder="${p.kind==='surah'?'Add surah…':p.kind==='ep'?'Episode '+(n+1):'Add a task…'}" ${p.kind==='surah'?'list="surahs"':''} aria-label="New task"><input type="date" name="due" aria-label="Due date"><button class="btn sm">Add</button></form>
+   <div class="sub-h">Links (YouTube, docs, websites)</div>${linkHTML(p.links,'p:'+p.id)}
+   <div class="sub-h">Files & photos</div>${attHTML(p.files,'p:'+p.id)}</div>`:''}</div>`}
+ return h}
+function itemHTML(p,it){const sn=it.subs?.length||0,sd=(it.subs||[]).filter(s=>s.done).length,op=openIt.has(it.id);
+ return`<div class="row c${it.done?' d':''}${!it.done&&sd?' p':''}"><button class="ck" data-act="it" data-p="${p.id}" data-id="${it.id}" aria-label="Toggle done">${TICK}</button><div class="tx"><b>${esc(it.t)}</b><small>${it.due?`<span${!it.done&&it.due<TODAY()?' style="color:var(--acc)"':''}>Due ${fmtD(it.due)}</span> · `:''}${sn?`${sd}/${sn} steps`:'no steps yet'}</small></div><button class="lk" data-act="itog" data-id="${it.id}" aria-expanded="${op}">${op?'Close':'Steps'}</button></div>
+ ${op?`<div class="subs"><div data-list="pst:${p.id}:${it.id}">${(it.subs||[]).map(s=>`<div class="row c${s.done?' d':''}" data-dk="${s.id}"><button class="grip" data-grip aria-label="Move this step" style="width:28px;height:34px;margin-left:-6px">${GRIP}</button><button class="ck" data-act="st" data-p="${p.id}" data-it="${it.id}" data-id="${s.id}" aria-label="Toggle step">${TICK}</button><div class="tx"><b>${esc(s.t)}</b></div><button class="lk" data-act="sted" data-o="i:${p.id}:${it.id}" data-id="${s.id}">Edit</button></div>`).join('')}</div>
+  <form class="addf two2" data-form="sadd" data-p="${p.id}" data-it="${it.id}"><input name="t" placeholder="Add a small step…" aria-label="New step"><button class="btn sm">Add</button></form>
+  <p style="margin:4px 0"><button class="lk" data-act="ix" data-p="${p.id}" data-id="${it.id}" style="padding-left:0">Delete this task</button></p></div>`:''}`}
+
+const STAT=[['idea','Idea'],['progress','In progress'],['done','Finished'],['sold','Sold / delivered']];
+function updNote(c){const n=Math.round(calcOut(c.calc||{}).price);return!c.price?'No price set yet. Tap Update to set this project’s price.':n===Math.round(c.price)?`Saved price: <b>${rs(c.price)}</b>${c.priceAt?' · updated '+fmtS(c.priceAt):''}`:`Saved price: <b>${rs(c.price)}</b>. The calculator now shows <b>${rs(n)}</b>; tap Update to save it.`}
+function calcOut(c){const svc=(+c.rate||0)*(+c.hours||0),mat=(c.mat||[]).reduce((a,x)=>a+(+x.v||0),0),ind=(c.ind||[]).reduce((a,x)=>a+(+x.v||0),0),cost=svc+mat+ind,pr=+c.profit||0,base=cost*(1+pr/100),ch=c.charity===undefined||c.charity===''?(c.charity===''?0:2):+c.charity||0,add=c.chMode==='add',price=add?base*(1+ch/100):base,charity=add?price-base:price*ch/100;return{svc,mat,ind,cost,pr,base,ch,add,price,charity,profit:price-cost-charity}}
+function calcHTML(c,key){const o=calcOut(c);const rows=(l,ph)=>(c[l]||[]).map((x,i)=>`<div class="crow"><input value="${esc(x.n)}" data-cr="${l}" data-i="${i}" data-f="n" placeholder="${ph}" aria-label="Item name"><input type="text" inputmode="decimal" autocomplete="off" value="${esc(x.v)}" data-cr="${l}" data-i="${i}" data-f="v" placeholder="Rs" aria-label="Cost in rupees"><button class="x" data-act="crx" data-c="${key}" data-l="${l}" data-i="${i}" aria-label="Remove">×</button></div>`).join('');
+ return`<div class="calc" data-c="${key}">
+ <div class="sub-h" style="margin-top:4px">1 · Service charges</div><div class="two"><label>Your rate (Rs per hour)<input type="text" inputmode="decimal" autocomplete="off" value="${esc(c.rate)}" data-cin="rate"></label><label>Hours this project takes<input type="text" inputmode="decimal" autocomplete="off" value="${esc(c.hours)}" data-cin="hours"></label></div>
+ <div class="line"><span>Service charges</span><span data-o="svc">${rs(o.svc)}</span></div>
+ <div class="sub-h">2 · Material cost</div>${rows('mat','e.g. Yarn, buttons')}<button class="btn sm ghost" data-act="cradd" data-c="${key}" data-l="mat">+ Add material</button>
+ <div class="line"><span>Material cost</span><span data-o="mat">${rs(o.mat)}</span></div>
+ <div class="sub-h">3 · Indirect costs</div>${rows('ind','e.g. Delivery, packaging')}<button class="btn sm ghost" data-act="cradd" data-c="${key}" data-l="ind">+ Add indirect cost</button>
+ <div class="line"><span>Indirect cost</span><span data-o="ind">${rs(o.ind)}</span></div>
+ <div class="sub-h">4 · Profit</div><label>Profit %<input type="text" inputmode="decimal" autocomplete="off" value="${esc(c.profit)}" data-cin="profit"></label>
+ <div class="sub-h">5 · Charity</div><div class="two"><label>Charity %<input type="text" inputmode="decimal" autocomplete="off" value="${esc(c.charity??2)}" data-cin="charity"></label><label>How to give it<select data-cmode="1"><option value="from"${o.add?'':' selected'}>From earnings</option><option value="add"${o.add?' selected':''}>Add to price</option></select></label></div>
+ <div class="line"><span>Charity (<span data-o="chp">${num(o.ch)}</span>%)</span><span data-o="charity">${rs(o.charity)}</span></div>
+ <div class="res"><p>Project cost = service + material + indirect = <b data-o="sum">${rs(o.svc)} + ${rs(o.mat)} + ${rs(o.ind)}</b> = <b data-o="cost">${rs(o.cost)}</b></p><p>Price = <span data-o="form">${fml(o)}</span></p><div class="big2" data-o="price">${rs(o.price)}</div><p data-o="chline">${chLine(o)}</p><p>Your profit after charity: <b data-o="profit">${rs(o.profit)}</b></p></div></div>`}
+const chLine=o=>o.add?`Includes ${num(o.ch)}% charity (${rs(o.charity)}) added on top of ${rs(o.base)}`:`Charity ${num(o.ch)}% of the price: ${rs(o.charity)}`;
+function vCrochet(){let h=`<div class="sec" style="margin-top:4px"><h2>Crochet projects</h2><button class="btn sm" data-act="cnew">+ New project</button></div><div data-list="cro">`;
+ for(const c of cfg.crochet){const o=calcOut(c.calc||{}),op=openCr.has(c.id),sd=(c.subs||[]).filter(s=>s.done).length,sn=(c.subs||[]).length;
+  h+=`<div class="card proj" data-dk="${c.id}"><div class="ph"><button class="grip" data-grip aria-label="Move this project">${GRIP}</button><h3>${esc(c.name)}</h3><span class="pill${c.status==='done'||c.status==='sold'?' ok':''}">${STAT.find(s=>s[0]===c.status)?.[1]||'Idea'}</span></div>
+  <div class="muted" style="font-size:15px">${c.status==='sold'&&c.sold!==undefined&&c.sold!==''?'<b style="color:var(--ok)">Sold for '+rs(c.sold)+'</b>'+(c.client?' to '+esc(c.client):''):c.price?'<b style="color:var(--main)">'+rs(c.price)+'</b>':'No price yet'} · ${c.size?'Size <b style="color:var(--ink)">'+esc(c.size)+'</b>':'No size yet'}</div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><div class="bt" style="flex:1"><i style="width:${sn?sd/sn*100:0}%"></i></div><b style="font-size:14px;min-width:3.2em;text-align:right">${sn?Math.round(sd/sn*100):0}%</b></div>
+  <button class="lk" data-act="ctog" data-id="${c.id}" aria-expanded="${op}" style="padding-left:0">${op?'Close':'Open project'}</button>
+  ${op?`<div class="calc"><div class="two"><label>Project name<input value="${esc(c.name)}" data-cf="name" data-id="${c.id}"></label><label>Status<select data-cf="status" data-id="${c.id}">${STAT.map(([v,l])=>`<option value="${v}"${c.status===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
+   ${c.status==='sold'?`<label>Sold ${c.client?'to '+esc(c.client)+' ':''}for (Rs)<input type="text" inputmode="decimal" autocomplete="off" value="${esc(c.sold??'')}" data-cf="sold" data-id="${c.id}" placeholder="Price the customer paid"></label>${c.sold!==undefined&&c.sold!==''&&c.price?`<div class="muted" style="margin-top:-4px">${+c.sold===Math.round(c.price)?'Same as your calculated price':+c.sold>c.price?`${rs(c.sold-c.price)} more than your calculated price (${rs(c.price)})`:`${rs(c.price-c.sold)} less than your calculated price (${rs(c.price)})`}</div>`:''}`:''}
+   <div class="two"><label>Size<input value="${esc(c.size||'')}" data-cf="size" data-id="${c.id}" placeholder="e.g. M, 38 in chest"></label><label>Deadline<input type="date" value="${esc(c.deadline)}" data-cf="deadline" data-id="${c.id}"></label></div>
+   <label>For (customer)<input value="${esc(c.client)}" data-cf="client" data-id="${c.id}"></label>
+   <label>Delivery address<textarea rows="2" data-cf="address" data-id="${c.id}" placeholder="House, street, area, city, phone">${esc(c.address||'')}</textarea></label>
+   <label>Pattern<input value="${esc(c.pattern)}" data-cf="pattern" data-id="${c.id}" placeholder="Pattern name or notes"></label>
+   <label>Pattern link<input type="url" value="${esc(c.purl)}" data-cf="purl" data-id="${c.id}" placeholder="https://…"></label>${safeUrl(c.purl)?`<a href="${esc(safeUrl(c.purl))}" target="_blank" rel="noopener" class="lk" style="padding-left:0">Open pattern link</a>`:''}
+   <label>Design notes<textarea rows="2" data-cf="design" data-id="${c.id}">${esc(c.design)}</textarea></label>
+   <div><div class="sub-h" style="margin-top:0">Design photos, files & links</div>${attHTML(c.dz?.files,'d:'+c.id)}${linkHTML(c.dz?.links,'d:'+c.id)}</div>
+   <div class="sub-h">Steps</div><div data-list="cst:${c.id}">${(c.subs||[]).map(s=>`<div class="row c${s.done?' d':''}" data-dk="${s.id}"><button class="grip" data-grip aria-label="Move this step" style="width:28px;height:34px;margin-left:-6px">${GRIP}</button><button class="ck" data-act="cst" data-c="${c.id}" data-id="${s.id}" aria-label="Toggle step">${TICK}</button><div class="tx"><b>${esc(s.t)}</b></div><button class="lk" data-act="sted" data-o="c:${c.id}" data-id="${s.id}">Edit</button></div>`).join('')}</div>
+   <form class="addf two2" data-form="csadd" data-c="${c.id}"><input name="t" placeholder="Add a step…" aria-label="New step"><button class="btn sm">Add</button></form>
+   <div class="sub-h">Finished product photos & files</div>${attHTML(c.files,'c:'+c.id)}
+   <div class="sub-h">Links</div>${linkHTML(c.links,'c:'+c.id)}
+   <div class="sub-h" style="font-size:16px;color:var(--ink)">Rate calculator</div>${calcHTML(c.calc,c.id)}
+   <div class="card" style="margin-top:10px;background:var(--bg)"><p style="margin:0 0 8px" data-upd="${c.id}">${updNote(c)}</p><button class="btn" data-act="cupd" data-id="${c.id}">Update project price</button></div>
+   <p><button class="lk" data-act="cdel" data-id="${c.id}" style="padding-left:0">Delete this project</button></p>`:''}</div>`}
+ h+=`</div><div class="sec"><h2>Quick rate calculator</h2></div><div class="card">${calcHTML(cfg.calc,'quick')}</div>`;
+ return h}
+
+function vPeriod(){const cy=cycle(),t=TODAY(),per=curP(t);
+ let h=banner()+`<div class="card"><div class="hero">${ringSVG(per?Math.min(1,(dd(per.s,t)+1)/cy.len):cy.next?Math.max(0,1-dd(t,cy.next)/(cy.c||28)):0)}<div>`;
+ if(per)h+=`<h3>Day ${dd(per.s,t)+1} of your period</h3><div class="muted" style="margin-top:4px">Started ${fmtD(per.s)} · usually lasts about ${cy.len} days (ends ~${fmtS(addD(per.s,cy.len-1))}).</div><div class="chips"><button class="btn sm" data-act="hzend">It ended today</button><button class="btn sm ghost" data-act="hzbar">Other date</button></div>`;
+ else h+=`<h3>${cy.next?(dd(t,cy.next)>0?dd(t,cy.next)+' days to go':dd(t,cy.next)===0?'Expected today':'Expected '+(-dd(t,cy.next))+' days ago'):'Start tracking'}</h3><div class="muted" style="margin-top:4px">${cy.next?`Next period expected around ${fmtD(cy.next)}${cy.c?'':' (28-day estimate)'}.`:'Log your period to see predictions.'}</div><div class="chips"><button class="btn sm" data-act="hzstart">Period started</button><button class="btn sm ghost" data-act="hznew">Log a past period</button></div>`;
+ h+=`</div></div></div>`+calCard();
+ const f=pd(perM+'-01'),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),predS=cy.next,predE=cy.next?addD(cy.next,cy.len-1):null;
+ h+=`<div class="sec"><h2>Calendar</h2></div><div class="card"><div class="dnav"><button class="ic" data-act="pmn" data-n="-1" aria-label="Previous month">‹</button><div class="t"><b>${fmtM(perM)}</b></div><button class="ic" data-act="pmn" data-n="1" aria-label="Next month">›</button></div>
+ <div class="cal">${DAYS.map(d=>`<span class="h">${d[0]}</span>`).join('')}${'<span></span>'.repeat(f.getDay())}${Array.from({length:n},(_,i)=>{const s=`${perM}-${pad(i+1)}`,st=curP(s)?'per':(!per&&predS&&s>=predS&&s<=predE)||(per&&!per.e&&s>t&&s<=addD(per.s,cy.len-1))?'pred':'off';
+  return`<div class="cd st-${st}${s===t?' today':''}" title="${fmtD(s)}">${i+1}</div>`}).join('')}</div>
+ <div class="leg"><span><i class="st-per"></i>Period</span><span><i class="st-pred"></i>Expected</span><span><i style="outline:2px solid var(--acc)"></i>Today</span></div></div>`;
+ h+=`<div class="stats" style="margin-top:14px"><div class="card"><b>${cy.c?cy.c+' d':'–'}</b><span>average cycle</span></div><div class="card"><b>${cy.l?cy.l+' d':'–'}</b><span>average length</span></div><div class="card"><b>${cy.P.length}</b><span>periods logged</span></div></div>`;
+ h+=`<div class="sec"><h2>During haiz</h2><button class="lk" data-act="rules">Change</button></div><div class="card"><p class="muted" style="margin-top:0">On period days the app handles these automatically:</p>${RULES.filter(r=>r[0]!=='keep').map(([v,l])=>{const L=ruleItems().filter(([k])=>(cfg.hz[k]||'keep')===v);return L.length?`<p style="margin:6px 0"><span class="pill${v==='exc'?' ex':''}">${l}</span> ${L.map(x=>esc(x[1])).join(', ')}</p>`:''}).join('')}<p class="muted" style="margin-bottom:0">Everything else stays as normal.</p></div>`;
+ h+=`<div class="sec"><h2>History</h2></div><div class="card">${cy.P.length?[...cy.P].reverse().map(p=>`<div class="row"><div class="tx"><b>${fmtD(p.s)} – ${p.e?fmtD(p.e):'ongoing'}</b>${p.e?`<small>${dd(p.s,p.e)+1} days</small>`:''}</div><button class="lk" data-act="hzed" data-s="${p.s}">Edit</button></div>`).join(''):'<p class="muted">Nothing logged yet.</p>'}</div>`;
+ return h}
+
+function vProgress(){const t=TODAY();let h=banner();
+ const start=addD(t,-(7*11+pd(t).getDay()));const cells=[];for(let s=start;cells.length<84;s=addD(s,1))cells.push(s);
+ h+=`<div class="sec" style="margin-top:4px"><h2>Last 12 weeks</h2><small>each box is a day</small></div><div class="card"><div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px"><div class="heat" style="font-size:11px;color:var(--mute)">${DAYS.map(d=>`<span style="line-height:1;align-self:center">${d[0]}</span>`).join('')}</div><div class="heat">${cells.map(s=>{const v=score(s);
+  if(s>t)return'<i class="f"></i>';if(exc(s))return`<i class="st-exc${s===t?' t':''}" title="${fmtD(s)}: haiz"></i>`;
+  return`<i class="${s===t?'t':''}" title="${fmtD(s)}: ${v==null?'no log':Math.round(v*100)+'%'}" style="${v==null?'':`background:color-mix(in srgb,var(--main) ${Math.round(12+v*88)}%,var(--soft))`}"></i>`}).join('')}</div></div>
+  <div class="leg"><span><i style="background:var(--soft)"></i>Nothing</span><span><i style="background:color-mix(in srgb,var(--main) 50%,var(--soft))"></i>Half</span><span><i style="background:var(--main)"></i>All done</span>${cfg.hzOn===false?'':'<span><i class="st-exc"></i>Haiz</span>'}</div></div>`;
+ const from=cfg.since>addD(t,-29)?cfg.since:addD(t,-29),rng=[];for(let s=from;s<=t;s=addD(s,1))rng.push(s);
+ const TR=trackers(),av=rng.map(score).filter(v=>v!=null);
+ const SK2=(cfg.streaks||[]).map(k=>TR.find(x=>x.k===k)).filter(Boolean);
+ h+=`<div class="sec"><h2>Your streaks</h2><small>${SK2.length} tracked</small></div><div class="stats">${SK2.map(tr=>{const z=streaks(tr,cfg.since,t);return`<a class="card" href="#tr-${tr.k}" style="text-decoration:none;color:inherit"><b>${FLAME.replace('width="12" height="12"','width="22" height="22"')} ${z.cur}</b><span>${esc(tr.name)} · best ${z.best}</span></a>`}).join('')}<div class="card"><b>${av.length?Math.round(avg(av)*100):0}%</b><span>average day, last ${rng.length} days</span></div></div>
+ <p class="muted">Want a streak for something? Open it below and tap <b>Track as a streak</b>, or tick it when editing a task.</p>`;
+ const yr=t.slice(0,4),fy=Object.entries(cfg.fasts).filter(([s,f])=>s.startsWith(yr)&&f.s!=='broken'&&s<=t);
+ h+=`<div class="sec"><h2>Fasting</h2><a class="lk" href="#tr-fast">Calendar ›</a></div><div class="stats"><div class="card"><b>${fy.length}</b><span>fasts in ${yr}</span></div><div class="card"><b>${fy.filter(([,f])=>f.k==='qaza').length}</b><span>qaza made up in ${yr}</span></div><div class="card"><b>${qazaOwed()}</b><span>qaza still to make up</span></div></div>`;
+ for(const L of cfg.longs){const tot=AYAH[L.n-1];h+=`<div class="card" style="margin-top:10px"><b>${esc(SURAHS[L.n-1])} in parts</b><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="bt" style="flex:1"><i style="width:${L.at/tot*100}%"></i></div><b>${Math.round(L.at/tot*100)}%</b></div><p class="muted" style="margin:6px 0 0">${L.at} of ${tot} ayat${L.rounds?` · completed ${L.rounds}×`:''}</p></div>`}
+ const bx=cfg.pview==='x',d30=[];for(let i=29;i>=0;i--)d30.push(addD(t,-i));
+ h+=`<div class="sec"><h2>Every tracker</h2><small>last 30 days · tap for month & year</small></div><div class="seg"><button class="${bx?'':'on'}" data-act="pview" data-v="b">Bars</button><button class="${bx?'on':''}" data-act="pview" data-v="x">Box charts</button></div>`;
+ for(const g of [...new Set(TR.map(x=>x.grp))]){h+=`<p class="muted" style="margin:14px 0 6px;font-weight:900">${esc(g)}</p><div class="card">`;
+  for(const tr of TR.filter(x=>x.grp===g)){const p=rate(tr,rng);h+=`<a class="br" href="#tr-${tr.k}"><span>${esc(tr.name)}</span>${bx?`<div class="mini">${d30.map(s=>`<i class="st-${stOf(tr,s)}" title="${fmtD(s)}"></i>`).join('')}</div>`:`<div class="bt"><i style="width:${(p||0)*100}%"></i></div>`}<b>${p==null?'–':Math.round(p*100)+'%'}</b></a>`}
+  h+=`</div>`}
+ return h}
+
+function vDetail(){const tr=trackers().find(x=>x.k===det);if(!tr)return'<p>Tracker not found. <a href="#progress">Back</a></p>';
+ const t=tr.t||(tr.L?{type:'quran',unit:'ayat',L:tr.L,freq:DAILY}:null),isV=t&&(t.type==='num'||t.type==='quran'),isX=t&&t.type==='text';
+ let h=`<p style="margin:0 0 6px"><a class="lk" href="#progress" style="padding-left:0">‹ All trackers</a></p><h2 style="font-size:28px">${esc(tr.name)}</h2><p class="muted" style="margin:4px 0 14px">${esc(tr.grp)}${t?' · '+freqTxt(t):''}${t?.unit?' · '+esc(t.unit):''}</p>
+ <div class="chips" style="margin:-6px 0 14px"><button class="chip${cfg.streaks?.includes(tr.k)?' on':''}" data-act="strk" data-k="${tr.k}" aria-pressed="${!!cfg.streaks?.includes(tr.k)}">${cfg.streaks?.includes(tr.k)?`${FLAME} Streak on · ${curStreak(tr.k).cur} days`:'Track as a streak'}</button></div>
+ <div class="seg"><button class="${detMode==='m'?'on':''}" data-act="dm" data-v="m">Month</button><button class="${detMode==='y'?'on':''}" data-act="dm" data-v="y">Year</button></div>`;
+ const lo=detMode==='m'?detM+'-01':detY+'-01-01',hiA=detMode==='m'?ds(new Date(+detM.slice(0,4),+detM.slice(5),0)):detY+'-12-31',hi=hiA>TODAY()?TODAY():hiA;
+ const days=[];for(let s=lo;s<=hi;s=addD(s,1))days.push(s);
+ const p=rate(tr,days),sk=streaks(tr,lo<cfg.since?cfg.since:lo,hi),cnt=days.filter(s=>stOf(tr,s)==='done').length;
+ h+=`<div class="dnav"><button class="ic" data-act="dnav" data-n="-1" aria-label="Previous">‹</button><div class="t"><b>${detMode==='m'?fmtM(detM):detY}</b></div><button class="ic" data-act="dnav" data-n="1" aria-label="Next">›</button></div>`;
+ h+=`<div class="stats" style="margin-bottom:12px"><div class="card"><b>${p==null?'–':Math.round(p*100)+'%'}</b><span>done when due</span></div><div class="card"><b>${cnt}</b><span>days done</span></div><div class="card"><b>${sk.best}</b><span>best streak</span></div>`;
+ if(isV){const vs=days.map(s=>tVal(t,peek(s))).filter(v=>v!=null&&v!==''&&v!==0);if(vs.length){const tot=vs.reduce((a,b)=>a+ +b,0);
+  h+=t.type==='num'&&!t.acc?`<div class="card"><b>${num(+vs[vs.length-1])}</b><span>latest ${esc(t.unit)}</span></div><div class="card"><b>${num(+vs[vs.length-1]-vs[0])>0?'+':''}${num(+vs[vs.length-1]-vs[0])}</b><span>change this ${detMode==='m'?'month':'year'}</span></div>`
+  :`<div class="card"><b>${num(tot)}</b><span>total ${esc(t.type==='quran'?'read':t.unit)}</span></div><div class="card"><b>${num(tot/vs.length)}</b><span>average a day logged</span></div>`}}
+ h+=`</div><div class="card">`;
+ if(detMode==='m'){const f=pd(detM+'-01'),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
+  h+=`<div class="cal">${DAYS.map(d=>`<span class="h">${d[0]}</span>`).join('')}${'<span></span>'.repeat(f.getDay())}${Array.from({length:n},(_,i)=>{const s=`${detM}-${pad(i+1)}`,st=stOf(tr,s),v=isV?tVal(t,peek(s)):null;
+   return`<div class="cd st-${st}${s===TODAY()?' today':''}" title="${fmtD(s)}: ${st}">${i+1}${v!=null&&v!==0&&v!==''?`<small>${num(+v)}</small>`:''}</div>`}).join('')}</div>`;
+  if(isV){const vs=Array.from({length:n},(_,i)=>+tVal(t,peek(`${detM}-${pad(i+1)}`))||0),mx=Math.max(...vs,1);
+   h+=`<div class="vbars" aria-label="Daily values">${vs.map((v,i)=>`<i class="${v?'':'z'}" style="height:${v/mx*100}%" title="${i+1}: ${num(v)}"></i>`).join('')}</div><div class="leg" style="justify-content:space-between"><span>1st</span><span>highest ${num(mx)} ${esc(t.type==='quran'?'':t.unit)}</span><span>${n}th</span></div>`}}
+ else{h+='<div class="yr">';for(let m=1;m<=12;m++){const k=`${detY}-${pad(m)}`,n=new Date(+detY,m,0).getDate();
+  h+=`<span>${pd(k+'-01').toLocaleDateString('en-GB',{month:'short'})}</span><div>${Array.from({length:31},(_,i)=>i<n?`<i class="st-${stOf(tr,`${k}-${pad(i+1)}`)}" title="${i+1} ${k}"></i>`:'<i></i>').join('')}</div>`}h+='</div>'}
+ h+=`<div class="leg"><span><i class="st-done"></i>Done</span><span><i class="st-part"></i>Partly</span><span><i class="st-miss"></i>Missed</span>${cfg.hzOn===false?'':'<span><i class="st-exc"></i>Haiz</span>'}<span><i class="st-skip"></i>Skipped</span><span><i class="st-off"></i>Not scheduled / optional</span></div></div>`;
+ if(isX){const E=days.filter(s=>peek(s).x?.[t.id]).reverse();h+=`<div class="sec"><h2>Entries</h2><small>${E.length}</small></div><div class="card">${E.map(s=>`<div class="entry"><b>${fmtD(s)}</b><p>${esc(peek(s).x[t.id])}</p></div>`).join('')||'<p class="muted">Nothing written in this period.</p>'}</div>`}
+ if(tr.t)h+=`<p style="margin-top:16px"><button class="btn ghost" data-act="tedit" data-id="${t.id}">Edit this task</button></p>`;
+ return h}
+const freqTxt=t=>{const f=t.freq;return f.t==='days'?f.d.map(d=>DAYS[d]).join(', '):f.t==='every'?`every ${f.n} days`:f.t==='dates'?(f.d||[]).map(fmtS).join(', '):f.t==='range'?`${fmtS(f.a)} – ${fmtS(f.b)}${f.d?.length?' ('+f.d.map(d=>DAYS[d]).join(', ')+')':''}`:'daily'};
+
+function vSetup(){let h=banner()+`<div class="sec" style="margin-top:4px"><h2>Colour theme</h2></div><div class="card"><div class="sw">${Object.entries(SK).map(([k,s])=>`<button data-act="skin" data-v="${k}" class="${(cfg.skin||'peach')===k&&!cfg.mc?'on':''}"><i style="background:linear-gradient(135deg,${s.h1[0]},${s.h2[0]} 55%,${s.main[0]} 55%)"></i>${s.n}</button>`).join('')}</div>
+ <div class="inl" style="margin-top:12px"><label class="muted" for="mc" style="font-weight:800">Or pick your own main colour</label><input type="color" id="mc" data-in="mc" value="${esc(cfg.mc||'#e85a3a')}" style="width:56px;height:44px;padding:2px">${cfg.mc?'<button class="lk" data-act="mcclr">Use theme colour</button>':''}</div></div>`;
+ const tRow=t=>{const hr=cfg.hz['t-'+t.id];return`<div class="row"><div class="tx"><b>${esc(t.name)}</b><small>${esc(t.cat)} · ${TYPES.find(x=>x[0]===t.type)?.[1].split(' (')[0]} · ${freqTxt(t)}${t.time?' · '+esc(t.time):''}${hr&&hr!=='keep'&&cfg.hzOn!==false?' · haiz: '+RULES.find(r=>r[0]===hr)[1].toLowerCase():''}${t.opt?' · optional':''}${t.calIds?.length?' · in Google Calendar':''}</small></div><button class="lk" data-act="tedit" data-id="${t.id}">Edit</button></div>`};
+ const dated=t=>['dates','range'].includes(t.freq?.t),past=t=>dated(t)&&(t.freq.t==='range'?t.freq.b<TODAY():!(t.freq.d||[]).some(s=>s>=TODAY()));
+ h+=`<div class="sec"><h2>Routine tasks</h2><button class="btn sm" data-act="tnew">+ Add</button></div><div class="card">${cfg.tasks.filter(t=>!dated(t)).map(tRow).join('')}</div>`;
+ const up=cfg.tasks.filter(t=>dated(t)&&!past(t)),old=cfg.tasks.filter(past);
+ h+=`<div class="sec"><h2>Scheduled on dates</h2><button class="btn sm" data-act="tnew" data-ft="dates">+ Add</button></div><div class="card">${up.map(tRow).join('')||'<p class="muted" style="margin:0">Nothing scheduled. Add tasks for one or more dates, or a date range. They show up on Today on those days.</p>'}${old.length?`<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;min-height:40px">Past (${old.length})</summary>${old.map(tRow).join('')}</details>`:''}</div>`;
+ h+=`<div class="sec"><h2>Fasting plan</h2><button class="btn sm" data-act="fpnew">+ Plan a fast</button></div><div class="card">
+  <label class="cb"><input type="checkbox" data-fp="mt"${cfg.fplan.mt?' checked':''}> I fast every Monday & Thursday</label>
+  <label class="cb"><input type="checkbox" data-fp="bid"${cfg.fplan.bid?' checked':''}> I fast Ayyam al-Bid (13, 14, 15 of each Islamic month)</label>
+  <label class="cb"><input type="checkbox" data-fp="sunnah"${cfg.fplan.sunnah!==false?' checked':''}> Suggest sunnah fasts (Arafah, Ashura, Shawwal, Mon/Thu, white days)</label>
+  ${Object.keys(cfg.fplan.dates||{}).filter(s=>s>=TODAY()).sort().map(s=>`<div class="row"><div class="tx"><b>${fmtD(s)}</b><small>${esc(FT[cfg.fplan.dates[s]])}</small></div><button class="lk" data-act="fpx" data-s="${s}">Remove</button></div>`).join('')}
+  <div class="inl" style="margin-top:10px"><label for="fadj" class="muted" style="font-weight:800">Qaza fasts owed from before using the app</label><input id="fadj" type="number" min="0" inputmode="numeric" value="${esc(cfg.fplan.adj||0)}" data-fp="adj" style="width:90px"></div>
+  <p class="muted" style="margin-bottom:0">${cfg.hzOn===false?'':'Ramadan days that fall in your haiz are added to qaza automatically. '}Each qaza fast you log is taken off what you owe. Islamic dates follow the Umm al-Qura calendar, so they can be a day off from Pakistan’s moon sighting.</p></div>`;
+ h+=`<div class="sec"><h2>Long surahs in parts</h2><button class="btn sm" data-act="lnew">+ Add</button></div><div class="card">${cfg.longs.map(L=>`<div class="row"><div class="tx"><b>${esc(SN(L.n))}</b><small>${L.at} of ${AYAH[L.n-1]} ayat done${L.rounds?` · completed ${L.rounds}×`:''}</small></div><button class="lk" data-act="ledit" data-id="${L.id}">Edit</button></div>`).join('')||'<p class="muted" style="margin:0">None yet.</p>'}</div>`;
+ h+=`<div class="sec"><h2>Surahs of the day</h2><button class="btn sm" data-act="qnew">+ Add</button></div><div class="card">${cfg.qs.map(q=>`<div class="row"><div class="tx"><b>${esc(q.name)}</b><small>${q.after?'After '+PR.find(p=>p.id===q.after)?.n:'Any time'}${q.d?' · '+q.d.map(d=>DAYS[d]).join(', '):' · every day'}</small></div><button class="lk" data-act="qedit" data-id="${q.id}">Edit</button></div>`).join('')||'<p class="muted">None yet.</p>'}</div>`;
+ h+=`<div class="sec"><h2>Azkar</h2></div><div class="card"><p style="margin:0">Your ${cfg.az.length} azkar from the Daily Adhkār booklet live in the Azkar tab. Tap <b>Edit list</b> there to change counts, reorder, add your own or remove any.</p><div class="acts" style="justify-content:flex-start;margin-top:10px"><a class="btn ghost" href="#azkar" style="text-decoration:none;display:inline-flex;align-items:center">Open Azkar</a><button class="btn ghost" data-act="azreset">Reload booklet list</button></div></div>`;
+ h+=`<div class="sec"><h2>Google Calendar</h2></div><div class="card"><p style="margin:0">Link the app to your own Google Calendar, with no Claude needed. Haiz days then mute the excused reminders, and new tasks with a time can add their own reminder.</p>
+  <label style="display:grid;gap:4px;margin-top:10px;font-weight:800;font-size:14px">Your calendar link<input id="gsu" value="${esc(cfg.gsUrl||'')}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+  <div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="btn sm" data-act="gssave">Save & test</button>${cfg.gsUrl?'<button class="lk" data-act="gsoff">Unlink</button>':''}</div>
+  <p class="muted" style="margin-bottom:0">${cfg.gsUrl?(mcp?'Linked ✓':'Saved'):'How to get your link: open <b>GOOGLE-CALENDAR-SETUP.txt</b> in the app’s folder (about 5 minutes, once).'}</p></div>`;
+ h+=`<div class="sec"><h2>Features</h2></div><div class="card"><label class="cb" style="font-weight:800"><input type="checkbox" data-hzon${cfg.hzOn!==false?' checked':''}> Period (haiz) tracking</label><p class="muted" style="margin:6px 0 0">Turn this off and the Period tab, haiz days and every haiz option disappear from the app. Turn it back on and your settings and history are just as you left them.</p></div>`;
+ if(mcp)h+=remCard();
+ if(OWNER)h+=`<div class="sec"><h2>Reminders</h2></div><div class="card"><p style="margin:0">Your Google Calendar has a reminder for every namaz, azkar and task. Each reminder has a <b>Mark as done</b> link and an <b>Open in app</b> link: tap the notification, then the link. Prayer times are for Islamabad and run until 15 January; ask Claude to refresh them each month, as times shift.${cfg.hzOn===false?'':' On haiz days the app mutes the excused reminders for you.'} New tasks with a time can get their own calendar reminder.</p></div>`+(cfg.hzOn===false?'':calCard());
+ h+=`<div class="sec"><h2>Get the app</h2></div><div class="card"><div class="row"><div class="tx"><b>On this computer</b><small id="dkmsg">${dkInfo().msg}</small></div>${dkInfo().btn}</div>
+  <div class="row"><div class="tx"><b>On your phone</b><small>Open this app’s link in Chrome (Android) or Safari (iPhone), then: Android — tap ⋮ → <b>Add to Home screen</b>. iPhone — tap Share → <b>Add to Home Screen</b>. It gets its own icon and opens straight to your routine.</small></div><button class="btn sm ghost" data-act="cplink">Copy link</button></div>
+  <p class="muted" style="margin:8px 0 0">Your entries are saved on this device, in this browser (or in the installed app). Updates to the app keep your entries. Use Backup below to keep a copy or move to a new phone.</p></div>`;
+ h+=`<div class="sec"><h2>Backup</h2></div><div class="card"><p class="muted" style="margin-top:0">${MODE==='cloud'?'Your data is saved privately to your Claude account.':'Your data is saved in this browser only.'} The app also keeps an automatic copy of your settings, tasks and plans every week (the last 4 weeks).</p>
+  <div class="acts" style="justify-content:flex-start">${dls?'<button class="btn ghost" data-act="bdl">Download backup file</button>':''}<label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer">Restore from file<input type="file" accept=".json,application/json" id="bfile" hidden></label><button class="btn ghost" data-act="bcopy">Copy as text</button><button class="btn ghost" data-act="bimp">Paste text</button></div>
+  ${Object.keys(cfg.snaps||{}).length?`<div class="sub-h">Weekly copies</div>${Object.entries(cfg.snaps).sort((a,b)=>b[1].localeCompare(a[1])).map(([k,d])=>`<div class="row"><div class="tx"><b>Week of ${fmtD(d)}</b><small>Settings, tasks, plans and crochet projects</small></div><button class="lk" data-act="snapres" data-k="${k}">Restore</button></div>`).join('')}`:''}
+  ${window.showDirectoryPicker?`<div class="row" style="margin-top:8px"><div class="tx"><b>Data folder on this computer</b><small>${fsState==='on'?'Every change is saved to <b>daily-routine-data.json</b> in your <b>'+esc(dirH.name)+'</b> folder, and new photos go into its <b>photos</b> folder.':fsState==='reconnect'?'Tap Reconnect to keep saving into your <b>'+esc(dirH.name)+'</b> folder.':'Choose any folder. The app keeps all your data there as a file, plus your photos, updated with every change.'}</small></div>${fsState==='on'?'<button class="lk" data-act="fsoff">Stop</button>':fsState==='reconnect'?'<button class="btn sm" data-act="fsre">Reconnect</button>':'<button class="btn sm" data-act="fsset">Choose folder</button>'}</div>`:''}<p class="muted" id="bmsg"></p></div>`;
+ return h}
+
+function render(){TRC=null;tabs();greet();if(!ready)return;const y=scrollY;
+ const ps=pendingScroll;$('#main').innerHTML=({today:vToday,azkar:vAzkar,plan:vPlan,period:vPeriod,progress:vProgress,setup:vSetup,detail:vDetail}[view]||vToday)();if(!ps)scrollTo(0,y);
+ else{pendingScroll=null;const el=document.getElementById(ps);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}}}
+async function route(){const h=location.hash.slice(1);let nv='today';
+ if(ready&&/^(do|go)-/.test(h)){await linkAction(h);return}
+ if(h==='period'&&cfg?.hzOn===false)nv='today';else if(h.startsWith('tr-')){nv='detail';if(det!==h.slice(3)){det=h.slice(3);detM=mk(TODAY());detY=TODAY().slice(0,4)}}else if(TABS.some(t=>t[0]===h))nv=h;
+ if(nv!==view){view=nv;scrollTo(0,0)}
+ if(ready){const t=TODAY();if(view==='progress')await ensureRange(addD(t,-90),t);
+  if(view==='detail'){if(detMode==='m')await ensureMonth(detM);else await ensureRange(detY+'-01-01',detY+'-12-31'>t?t:detY+'-12-31')}}
+ render()}
+addEventListener('hashchange',route);
+
+/* ---------- sheets ---------- */
+let onSheet=null;
+function sheet(title,body,fn,del,saveL='Save'){$('#sf').innerHTML=`<h2 style="font-size:22px">${title}</h2>${body}<div class="acts">${del?`<button type="button" class="btn warn" data-act="sdel">Delete</button>`:''}<button type="button" class="btn ghost" data-act="sclose">Cancel</button><button class="btn">${saveL}</button></div>`;
+ onSheet={fn,del};$('#sheet').classList.add('open');sync()}
+const close=()=>{$('#sheet').classList.remove('open');onSheet=null};
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+function sync(){const f=$('#sf'),g=n=>f.elements[n]?.value;f.querySelectorAll('[data-show]').forEach(el=>{const[k,v]=el.dataset.show.split('=');el.classList.toggle('hide',!v.split('|').includes(g(k)))})}
+const catF=v=>`<label>Category<input name="cat" list="cats" value="${esc(v)}" required><datalist id="cats">${CATS.map(c=>`<option value="${c}">`).join('')}</datalist></label>`;
+const daySel=(sel,txt)=>`<div class="daysel" aria-label="${txt}">${DAYS.map((d,i)=>`<label><input type="checkbox" name="d" value="${i}"${(sel||[]).includes(i)?' checked':''}>${d}</label>`).join('')}</div>`;
+const ruleSel=(name,v)=>`<select name="${esc(name)}" aria-label="During haiz">${RULES.map(([k,l])=>`<option value="${k}"${(v||'keep')===k?' selected':''}>${l}</option>`).join('')}</select>`;
+
+function rulesSheet(start){const items=ruleItems();
+ sheet(start?'Period started':'During haiz',`${start?`<label>First day<input type="date" name="s" value="${esc(day>TODAY()?TODAY():day)}" max="${TODAY()}" required></label>`:''}
+ <p class="muted" style="margin:0">${start?'Check how each item should work during these days. I’ll remember your choices for next time.':'How each item works on period days.'} <b>Excused</b> and <b>Skipped</b> hide it and don’t count; <b>Optional</b> lets you still log it without affecting your score.</p>
+ <div>${items.map(([k,l])=>`<div class="rule"><span>${esc(l)}</span>${ruleSel('r:'+k,cfg.hz[k])}</div>`).join('')}</div>`,fd=>{
+  const r={};for(const[k]of items)r[k]=fd.get('r:'+k)||'keep';cfg.hz=r;
+  if(start){const s=fd.get('s');cfg.periods=cfg.periods.filter(p=>p.s!==s);cfg.periods.push({s,e:null,r:{...r}});toast('Take care of yourself. Haiz days are marked.')}
+  else{const p=curP(TODAY());if(p)p.r={...r}}},null,start?'Start':'Save');onSheet.sync=1}
+function endSheet(){const p=curP(day)||curP(TODAY());if(!p)return;
+ sheet('Has your period ended?',`<p class="muted" style="margin:0">Started ${fmtD(p.s)}.</p><label>Last day<input type="date" name="e" value="${esc(p.e||TODAY())}" min="${esc(p.s)}" max="${TODAY()}"></label><label class="cb"><input type="checkbox" name="on"${p.e?'':' checked'}>Still going</label>`,fd=>{
+  p.e=fd.get('on')==='on'?null:(fd.get('e')||TODAY());if(p.e)toast('Period ended. Your routine is back to normal.')},()=>{cfg.periods=cfg.periods.filter(x=>x!==p)},'Save');onSheet.sync=1}
+function taskSheet(t,ft0,cat0){const nw=!t;t=t||T('',cat0||(ft0?'Scheduled':'Deen'),ft0?{t:ft0,d:[day]}:DAILY);const f=t.freq;
+ sheet(nw?'New task & tracker':'Edit task',`<label>Name<input name="name" value="${esc(t.name)}" required placeholder="e.g. Drink 8 glasses of water"></label>${catF(t.cat)}
+ <label>What do you log?<select name="type">${TYPES.map(([v,l])=>`<option value="${v}"${t.type===v?' selected':''}>${l}</option>`).join('')}</select></label>
+ <div data-show="type=num" class="two"><label>Unit<input name="unit" value="${esc(t.unit)}" placeholder="kcal, kg, min"></label><label>Target (optional)<input type="number" step="any" name="target" value="${esc(t.target)}"></label></div>
+ <label data-show="type=num">Goal<select name="mode"><option value="log"${t.mode==='log'?' selected':''}>Just log it</option><option value="min"${t.mode==='min'?' selected':''}>Reach at least the target</option><option value="max"${t.mode==='max'?' selected':''}>Stay under the target</option></select></label>
+ <label class="cb" data-show="type=num"><input type="checkbox" name="acc"${t.acc?' checked':''}>Add up entries through the day (like meals)</label>
+ <label data-show="type=quran">Usual unit<select name="qunit">${['pages','ayat','ruku'].map(u=>`<option${t.unit===u?' selected':''}>${u}</option>`).join('')}</select></label>
+ <label>When<select name="ft"><option value="daily"${f.t==='daily'?' selected':''}>Every day</option><option value="days"${f.t==='days'?' selected':''}>Certain days of the week</option><option value="every"${f.t==='every'?' selected':''}>Every few days</option><option value="dates"${f.t==='dates'?' selected':''}>On specific dates</option><option value="range"${f.t==='range'?' selected':''}>Every day between two dates</option></select></label>
+ <div data-show="ft=days|range">${daySel(f.t==='dates'?[]:f.d,'Days')}<p class="muted" data-show="ft=range" style="margin:4px 0 0">Pick days to limit it to those weekdays, or leave all unticked for every day.</p></div>
+ <label data-show="ft=every">Every how many days<input type="number" name="n" min="1" value="${f.n||2}"></label>
+ <div data-show="ft=dates"><div class="inl"><input type="date" id="dpick" value="${esc(day)}" aria-label="Date" style="width:auto"><button type="button" class="btn sm ghost" data-act="dpadd">Add date</button></div><div class="chips" id="dchips"></div><input type="hidden" name="dates" value="${esc(f.t==='dates'?(f.d||[]).join(','):'')}"></div>
+ <div class="two" data-show="ft=range"><label>From<input type="date" name="ra" value="${esc(f.a||day)}"></label><label>To<input type="date" name="rb" value="${esc(f.b||addD(day,6))}"></label></div>
+ <div class="two"><label>Time (optional)<input type="time" name="time" value="${esc(t.time)}"></label><label>Note (optional)<input name="note" value="${esc(t.note)}"></label></div>
+ ${mcp&&!t.calIds?.length?'<label class="cb"><input type="checkbox" name="gcal"> Also add a reminder to my Google Calendar (needs a time)</label>':''}
+ ${cfg.hzOn===false?`<input type="hidden" name="hz" value="${esc(cfg.hz['t-'+t.id]||'keep')}">`:`<label>During haiz${ruleSel('hz',cfg.hz['t-'+t.id])}</label>`}
+ <label class="cb"><input type="checkbox" name="opt"${t.opt?' checked':''}>Optional — don’t count it in my daily score</label>
+ <label class="cb"><input type="checkbox" name="stk"${cfg.streaks?.includes('t-'+t.id)?' checked':''}>Track my streak for this</label>
+ ${mcp&&!nw?`<label class="cb"><input type="checkbox" name="rem"${cfg.rem?.off?.['t-'+t.id]?'':' checked'}>Phone reminder in Google Calendar</label>`:''}`,fd=>{
+  const ft=fd.get('ft'),ty=fd.get('type'),o={name:fd.get('name').trim(),cat:fd.get('cat').trim()||'Other',type:ty,time:fd.get('time'),note:fd.get('note').trim(),opt:fd.get('opt')==='on',
+   unit:ty==='quran'?fd.get('qunit'):fd.get('unit').trim(),target:fd.get('target')?+fd.get('target'):'',mode:fd.get('mode')||'log',acc:fd.get('acc')==='on',
+   freq:ft==='days'?{t:'days',d:fd.getAll('d').map(Number)}:ft==='every'?{t:'every',n:Math.max(1,+fd.get('n')||2),from:f.from||TODAY()}:ft==='dates'?{t:'dates',d:String(fd.get('dates')||'').split(',').filter(Boolean).sort()}:ft==='range'?{t:'range',a:fd.get('ra'),b:fd.get('rb')<fd.get('ra')?fd.get('ra'):fd.get('rb'),d:fd.getAll('d').map(Number)}:DAILY};
+  if(o.freq.t==='dates'&&!o.freq.d.length)throw new Error('no dates');
+  let id=t.id,obj=t;if(nw){id=uid();obj={...t,id,...o,slug:uniqSlug(o.name)};cfg.tasks.push(obj)}else Object.assign(t,o);cfg.hz['t-'+id]=fd.get('hz');if(mcp&&!nw){const was=!cfg.rem?.off?.['t-'+id],now=fd.get('rem')==='on';if(was!==now){cfg.rem=cfg.rem||{};cfg.rem.off=cfg.rem.off||{};if(now)delete cfg.rem.off['t-'+id];else cfg.rem.off['t-'+id]=1;setRem(k=>k==='t-'+id,now)}}cfg.streaks=(cfg.streaks||[]).filter(k=>k!=='t-'+id);if(fd.get('stk')==='on')cfg.streaks.push('t-'+id);
+  if(fd.get('gcal')==='on'){if(o.time)calCreate(obj);else toast('Add a time to get a calendar reminder')}},nw?null:()=>{calDelete(t);cfg.tasks=cfg.tasks.filter(x=>x!==t)})
+ drawDates()}
+function drawDates(){const h=$('#sf [name=dates]'),c=$('#dchips');if(!h||!c)return;const L=h.value.split(',').filter(Boolean).sort();c.innerHTML=L.map(s=>`<button type="button" class="chip on" data-act="dprm" data-v="${s}" aria-label="Remove ${fmtS(s)}">${fmtS(s)} ×</button>`).join('')||'<span class="muted">No dates yet</span>'}
+function longSheet(L){const nw=!L;L=L||{n:2,at:0,rounds:0};const f=L.freq||{t:'none'};
+ sheet(nw?'Add a long surah':'Edit long surah',`<label>Surah<input name="s" list="surahs" value="${esc(SN(L.n))}" required></label><label>Ayat already done<input type="number" name="at" min="0" value="${L.at}"></label>
+ <label>Make it a task<select name="ft"><option value="none"${f.t==='none'?' selected':''}>No — I’ll log it when I read</option><option value="daily"${f.t==='daily'?' selected':''}>Every day</option><option value="days"${f.t==='days'?' selected':''}>Certain days of the week</option></select></label>
+ <div data-show="ft=days">${daySel(f.d,'Days')}</div>
+ <label data-show="ft=daily|days">Time (optional)<input type="time" name="time" value="${esc(L.time||'')}"></label>
+ ${mcp&&!L.calIds?.length?'<label class="cb" data-show="ft=daily|days"><input type="checkbox" name="gcal"> Also add a reminder to my Google Calendar (needs a time)</label>':''}<p class="muted" style="margin:0">Each day, log the ayah you started from and the one you stopped at. When you reach the end, it counts as one full completion and starts again.</p>`,fd=>{
+  const n=snum(fd.get('s'));if(!n)throw new Error('surah');const ft=fd.get('ft');const o={n,at:Math.min(AYAH[n-1],Math.max(0,+fd.get('at')||0)),name:`Surah ${SURAHS[n-1]} in parts`,freq:ft==='daily'?DAILY:ft==='days'?{t:'days',d:fd.getAll('d').map(Number)}:null,time:ft==='none'?'':fd.get('time')||''};
+  let obj=L;if(nw){obj={id:uid(),rounds:0,...o};cfg.longs.push(obj)}else Object.assign(L,o);if(fd.get('gcal')==='on'){if(o.time&&o.freq)calCreate(obj,'l-'+n);else toast('Add a time to get a calendar reminder')}},nw?null:()=>{calDelete(L);cfg.longs=cfg.longs.filter(x=>x!==L)})}
+function fpSheet(){sheet('Plan a fast',`<label>Date<input type="date" name="s" value="${esc(addD(TODAY(),1))}" min="${TODAY()}" required></label><label>Type<select name="k">${Object.entries(FT).map(([k,l])=>`<option value="${k}"${k==='nafl'?' selected':''}>${l}</option>`).join('')}</select></label>`,fd=>{cfg.fplan.dates=cfg.fplan.dates||{};cfg.fplan.dates[fd.get('s')]=fd.get('k')})}
+function projSheet(p){const nw=!p;p=p||{name:'',cat:'Learning & work',deadline:'',note:'',items:[]};
+ sheet(nw?'New course or project':'Edit project',`<label>Name<input name="name" value="${esc(p.name)}" required></label>${catF(p.cat)}<label>Deadline (optional)<input type="date" name="deadline" value="${esc(p.deadline)}"></label><label>Note<input name="note" value="${esc(p.note)}"></label>`,fd=>{
+  const o={name:fd.get('name').trim(),cat:fd.get('cat').trim()||'Other',deadline:fd.get('deadline'),note:fd.get('note').trim()};
+  if(nw){const x={id:uid(),...o,items:[],links:[],files:[]};cfg.projects.unshift(x);openProj.add(x.id)}else Object.assign(p,o)},nw?null:()=>{cfg.projects=cfg.projects.filter(x=>x!==p)})}
+function hzSheet(p){const nw=!p;p=p||{s:TODAY(),e:''};
+ sheet(nw?'Log a period':'Edit period',`<label>First day<input type="date" name="s" value="${esc(p.s)}" required></label><label>Last day (leave empty if ongoing)<input type="date" name="e" value="${esc(p.e||'')}"></label>`,fd=>{
+  const o={s:fd.get('s'),e:fd.get('e')||null};if(o.e&&o.e<o.s)o.e=o.s;if(nw)cfg.periods.push({...o,r:{...cfg.hz}});else Object.assign(p,o)},nw?null:()=>{cfg.periods=cfg.periods.filter(x=>x!==p)});onSheet.sync=1}
+function qSheet(q){const nw=!q;q=q||{name:'',after:'',d:null};
+ sheet(nw?'Add surah of the day':'Edit surah of the day',`<label>Surah<input name="name" list="surahs" value="${esc(q.name)}" required></label>
+ <label>When<select name="after"><option value="">Any time of day</option>${FARD.map(p=>`<option value="${p.id}"${q.after===p.id?' selected':''}>After ${p.n}</option>`).join('')}</select></label>
+ <label>Days<select name="ft"><option value="all"${!q.d?' selected':''}>Every day</option><option value="days"${q.d?' selected':''}>Only on certain days</option></select></label><div data-show="ft=days">${daySel(q.d,'Days')}</div>`,fd=>{
+  const o={name:fd.get('name').trim(),after:fd.get('after'),d:fd.get('ft')==='days'?fd.getAll('d').map(Number):null};if(nw)cfg.qs.push({id:uid(),...o});else Object.assign(q,o)},nw?null:()=>{cfg.qs=cfg.qs.filter(x=>x!==q)})}
+function azSheet(a){const nw=!a;a=a||{ar:'',en:'',n:1,w:azW,src:''};
+ sheet(nw?'Add dhikr':'Edit dhikr',`<label>Dhikr (Arabic or any language)<textarea name="ar" rows="3" dir="auto" required>${esc(a.ar)}</textarea></label><label>Meaning or note<input name="en" value="${esc(a.en)}"></label><div class="two"><label>Times to recite<input type="number" name="n" min="1" value="${a.n}"></label><label>Source<input name="src" value="${esc(a.src||'')}"></label></div>
+ <label>When<select name="w">${[['b','Morning and evening'],['m','Morning only'],['e','Evening only'],['p','After namaz'],['s','Before sleeping']].map(([v,l])=>`<option value="${v}"${a.w===v?' selected':''}>${l}</option>`).join('')}</select></label>`,fd=>{
+  const o={ar:fd.get('ar').trim(),en:fd.get('en').trim(),src:fd.get('src').trim(),n:Math.max(1,+fd.get('n')||1),w:fd.get('w')};if(nw)cfg.az.push({id:uid(),...o});else Object.assign(a,o)},nw?null:()=>{cfg.az=cfg.az.filter(x=>x!==a)})}
+function restoreObj(o){if(!o?.cfg?.tasks)throw new Error('bad');cfg=o.cfg;migrate();applySkin();for(const k in o.months||{}){months[k]=o.months[k];bad.delete(k);save(k)}save('config')}
+async function snapshot(){const t=TODAY(),mon=addD(t,-((pd(t).getDay()+6)%7));if(cfg.snapAt===mon||cfgBad)return;const slot=String(Math.floor(pd(mon)/6048e5)%4);
+ try{const c=JSON.parse(JSON.stringify(cfg));delete c.snaps;await S.set('snap-'+slot,{at:mon,cfg:c});cfg.snaps=cfg.snaps||{};cfg.snaps[slot]=mon;cfg.snapAt=mon;save('config')}catch(e){}}
+function dkInfo(){if(dk?.app)return{msg:'You’re using the desktop app.',btn:''};
+ if(dkState==='available')return{msg:'Install it as its own app with an icon, so it opens in its own window.',btn:'<button class="btn sm" data-act="dkins">Install</button>'};
+ if(dkState==='installed')return{msg:'The desktop app is installed on this computer.',btn:dk?.install?.open?'<button class="btn sm ghost" data-act="dkopen">Open</button>':''};
+ if(window._bip)return{msg:'Install it as its own app with an icon and window.',btn:'<button class="btn sm" data-act="pwains">Install</button>'};
+ return{msg:matchMedia('(display-mode: standalone)').matches?'You’re using the installed app.':'In Chrome or Edge, click the install icon at the right of the address bar (or menu ⋮ → Cast, save and share → Install page as app).',btn:''}}
+function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,'#ffb38a');g.addColorStop(1,'#ff6f87');
+ x.fillStyle=g;x.beginPath();x.roundRect(0,0,256,256,56);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(118,128,70,0,Math.PI*2);x.fill();x.fillStyle=g;x.beginPath();x.arc(146,112,62,0,Math.PI*2);x.fill();
+ x.strokeStyle='#fff';x.lineWidth=18;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(148,150);x.lineTo(172,174);x.lineTo(212,124);x.stroke();return c.toDataURL('image/png')}
+function impSheet(){sheet('Restore from backup',`<p class="muted" style="margin:0">Paste a backup you copied earlier. This replaces your current routine and logs.</p><label>Backup text<textarea name="j" rows="6" required></textarea></label>`,fd=>{
+  restoreObj(JSON.parse(fd.get('j')))})}
+
+/* ---------- events ---------- */
+function mut(fn,k){if(!ready)return;const r=fn();save(k);render();return r}
+function prL(p){const r=rec(day);r.p=r.p||{};return r.p[p]=r.p[p]||{}}
+function units(p){const L=prL(p);if(!L.u)L.u=PR.find(x=>x.id===p).u.map(([k,n])=>({k,n,r:[]}));return L.u}
+const tById=id=>cfg.tasks.find(t=>t.id===id);
+const owner=o=>{const[k,id]=o.split(':');if(k==='p')return cfg.projects.find(x=>x.id===id);const c=cfg.crochet.find(x=>x.id===id);if(k==='d'&&c){c.dz=c.dz||{files:[],links:[]};return c.dz}return c};
+const getCalc=k=>k==='quick'?cfg.calc:cfg.crochet.find(c=>c.id===k)?.calc;
+async function go(n){day=addD(day,n);await ensureMonth(mk(day));render()}
+function refresh(el,t){const row=el.closest('.row');if(row&&t){row.classList.remove('d','p','x','s','o');const c=clsOf(tState(t,day));if(c)row.classList.add(c)}
+ const sc=score(day),R=$('#scR');if(R){R.style.strokeDashoffset=326.7*(1-(sc||0));$('#scN').textContent=Math.round((sc||0)*100)+'%';$('#scM').textContent=motto(sc)}}
+function afterScore(before){const sc=score(day);if(day===TODAY()&&sc===1&&before!==1)cheer('100% today. MashaAllah, amazing!',1)}
+let fTarget=null;
+const A={
+ dprev:()=>go(-1),dnext:()=>go(1),dtoday:async()=>{day=TODAY();await ensureMonth(mk(day));render()},
+ ps:e=>{const b=score(day);let on;mut(()=>{const L=prL(e.p);L.s=L.s===e.v?null:e.v;on=L.s},mk(day));
+  if(on==='ontime'||on==='late'){const all=FARD.every(p=>pState(p,day)==='done');cheer(all&&!PR.find(p=>p.id===e.p).nf?'All 5 prayers done. Alhamdulillah!':on==='ontime'?pick(['On time! MashaAllah','Beautiful, on time!','JazakAllah khair']):'',all)}afterScore(b)},
+ pu:e=>{openPr=openPr===e.p?null:e.p;render()},
+ ui:e=>mut(()=>{const u=units(e.p)[e.i];u.n=Math.min(12,u.n+1)},mk(day)),
+ ud:e=>mut(()=>{const u=units(e.p)[e.i];u.n=Math.max(1,u.n-1);u.r=(u.r||[]).slice(0,u.n)},mk(day)),
+ ux:e=>mut(()=>{units(e.p).splice(e.i,1)},mk(day)),
+ ua:e=>mut(()=>{units(e.p).push({k:e.k,n:e.k==='Witr'?3:2,r:[]})},mk(day)),
+ qk:e=>{const b=score(day);let on;mut(()=>{const r=rec(day);r.qs=r.qs||{};on=r.qs[e.id]=!r.qs[e.id]},mk(day));if(on)cheer();afterScore(b)},
+ tk:e=>{const b=score(day);let on;mut(()=>{const r=rec(day);r.t=r.t||{};r.t[e.id]=r.t[e.id]==='d'?null:'d';on=r.t[e.id]},mk(day));
+  if(on){const t=tById(e.id),L=cfg.tasks.filter(x=>x.cat===t.cat&&due(x,day)&&x.type!=='quran');cheer(L.every(x=>['done','exc','skip','opt'].includes(tState(x,day)))&&L.length>1?`All ${t.cat} done!`:'')}afterScore(b)},
+ sk:e=>mut(()=>{const r=rec(day);r.t=r.t||{};r.t[e.id]=r.t[e.id]==='s'?null:'s'},mk(day)),
+ nadd:(e,el)=>{const inp=el.closest('.inl').querySelector('[data-in=na]'),v=parseFloat(inp.value);if(isNaN(v))return inp.focus();mut(()=>{const r=rec(day);r.v=r.v||{};r.v[e.id]=num((r.v[e.id]||0)+v)},mk(day));toast('Added '+v)},
+ nclr:e=>mut(()=>{const r=rec(day);if(r.v)delete r.v[e.id]},mk(day)),
+ hzstart:()=>rulesSheet(true),rules:()=>rulesSheet(false),hzbar:()=>endSheet(),
+ hzend:()=>{mut(()=>{const p=curP(TODAY());if(p)p.e=TODAY()},'config');toast('Period ended. Your routine is back to normal.')},
+ pmn:e=>{perM=addM(perM,+e.n);render()},
+ azgo:e=>{azW=e.w;azEdit=false},azw:e=>{azW=e.w;azEdit=false;render()},azp:e=>{azP=e.p;render()},azedit:()=>{azEdit=!azEdit;render()},
+ dz:(e,el)=>{const a=cfg.az.find(x=>x.id===e.id);if(!a)return;const key=azKey(azW,azP);let hit=false;
+  mut(()=>{const r=rec(day);r.az=r.az||{};const m=r.az[key]=r.az[key]||{};if((m[a.id]||0)<a.n){m[a.id]=(m[a.id]||0)+1;hit=m[a.id]===a.n;try{navigator.vibrate?.(hit?[30,40,30]:8)}catch(x){}}},mk(day));
+  const b=document.querySelector(`[data-cnt="${a.id}"]`);if(b){b.classList.add('pop')}
+  if(hit){const full=azFull(peek(day),azW,azP);cheer(full?`MashaAllah! ${AZW.find(x=>x[0]===azW)[1]} azkar complete${azW==='p'?' for '+PR.find(p=>p.id===azP).n:''}`:'',full)}},
+ dzr:e=>mut(()=>{const m=rec(day).az?.[azKey(azW,azP)];if(m)delete m[e.id]},mk(day)),
+ aup:e=>mut(()=>{const i=cfg.az.findIndex(a=>a.id===e.id),w=cfg.az[i].w;let j=i-1;while(j>=0&&cfg.az[j].w!==w&&!(['b','m','e'].includes(w)&&['b','m','e'].includes(cfg.az[j].w)))j--;if(j>=0)[cfg.az[i],cfg.az[j]]=[cfg.az[j],cfg.az[i]]},'config'),
+ adn:e=>mut(()=>{const i=cfg.az.findIndex(a=>a.id===e.id),w=cfg.az[i].w;let j=i+1;while(j<cfg.az.length&&cfg.az[j].w!==w&&!(['b','m','e'].includes(w)&&['b','m','e'].includes(cfg.az[j].w)))j++;if(j<cfg.az.length)[cfg.az[i],cfg.az[j]]=[cfg.az[j],cfg.az[i]]},'config'),
+ azreset:()=>{const b=document.querySelector('[data-act=azreset]');if(b.dataset.sure){mut(()=>{cfg.az=AZ.map(a=>({...a}))},'config');toast('Booklet azkar reloaded')}else{b.dataset.sure=1;b.textContent='Tap again — replaces your azkar list'}},
+ ptab:e=>{planTab=e.v;render()},
+ pnew:()=>projSheet(),pedit:e=>projSheet(cfg.projects.find(p=>p.id===e.p)),
+ ptog:e=>{openProj.has(e.p)?openProj.delete(e.p):openProj.add(e.p);render()},
+ itog:e=>{openIt.has(e.id)?openIt.delete(e.id):openIt.add(e.id);render()},
+ it:e=>{let on,p;mut(()=>{p=cfg.projects.find(x=>x.id===e.p);const it=p?.items.find(i=>i.id===e.id);if(it){it.done=!it.done;on=it.done;(it.subs||[]).forEach(s=>s.done=it.done)}},'config');
+  if(on)cheer(p.items.every(i=>i.done)?`“${p.name}” complete! MashaAllah`:pick(YAY),p.items.every(i=>i.done))},
+ ix:e=>mut(()=>{const p=cfg.projects.find(p=>p.id===e.p);p.items=p.items.filter(i=>i.id!==e.id)},'config'),
+ st:e=>{let on,it;mut(()=>{const p=cfg.projects.find(x=>x.id===e.p);it=p.items.find(i=>i.id===e.it);const s=it.subs.find(x=>x.id===e.id);s.done=!s.done;on=s.done;it.done=it.subs.every(x=>x.done)},'config');if(on)cheer(it.done?'Task finished!':'')},
+ sx:e=>mut(()=>{const it=cfg.projects.find(x=>x.id===e.p).items.find(i=>i.id===e.it);it.subs=it.subs.filter(s=>s.id!==e.id)},'config'),
+ lx:e=>mut(()=>{owner(e.o).links.splice(+e.i,1)},'config'),
+ fadd:e=>{fTarget=e.o;$('#fpick').click()},
+ fx:async e=>{const o=owner(e.o);mut(()=>{o.files=o.files.filter(f=>f.id!==e.id)},'config');try{await assets?.delete(e.id)}catch(x){}},
+ cupd:e=>{const c=cfg.crochet.find(x=>x.id===e.id);if(!c)return;mut(()=>{c.price=Math.round(calcOut(c.calc).price);c.priceAt=TODAY()},'config');cheer('Price updated to '+rs(c.price))},
+ sted:e=>stepSheet(e.o,e.id),
+ cnew:()=>{const c={id:uid(),name:'New crochet project',status:'idea',client:'',deadline:'',pattern:'',purl:'',design:'',budget:'',files:[],links:[],subs:[],calc:CALC()};mut(()=>{cfg.crochet.unshift(c);openCr.add(c.id)},'config')},
+ ctog:e=>{openCr.has(e.id)?openCr.delete(e.id):openCr.add(e.id);render()},
+ cdel:(e,b)=>{if(b.dataset.sure){mut(()=>{cfg.crochet=cfg.crochet.filter(c=>c.id!==e.id)},'config')}else{b.dataset.sure=1;b.textContent='Tap again to delete'}},
+ cst:e=>{let on;mut(()=>{const s=cfg.crochet.find(c=>c.id===e.c).subs.find(x=>x.id===e.id);s.done=!s.done;on=s.done},'config');if(on)cheer()},
+ csx:e=>mut(()=>{const c=cfg.crochet.find(c=>c.id===e.c);c.subs=c.subs.filter(s=>s.id!==e.id)},'config'),
+ cradd:e=>mut(()=>{getCalc(e.c)[e.l].push({n:'',v:''})},'config'),
+ crx:e=>mut(()=>{getCalc(e.c)[e.l].splice(+e.i,1)},'config'),
+ tnew:e=>taskSheet(null,e.ft,e.cat),
+ strk:e=>mut(()=>{const S=cfg.streaks=cfg.streaks||[];const i=S.indexOf(e.k);if(i<0){S.push(e.k);toast('Streak on — keep it going!')}else S.splice(i,1)},'config'),
+ pview:e=>mut(()=>{cfg.pview=e.v},'config'),tedit:e=>taskSheet(tById(e.id)),
+ qnew:()=>qSheet(),qedit:e=>qSheet(cfg.qs.find(q=>q.id===e.id)),
+ hznew:()=>hzSheet(),hzed:e=>hzSheet(cfg.periods.find(p=>p.s===e.s)),
+ anew:()=>azSheet(),aedit:e=>azSheet(cfg.az.find(a=>a.id===e.id)),
+ skin:e=>mut(()=>{cfg.skin=e.v;cfg.mc='';applySkin()},'config'),
+ mcclr:()=>mut(()=>{cfg.mc='';applySkin()},'config'),
+ dm:async e=>{detMode=e.v;await route()},
+ dnav:async e=>{if(detMode==='m')detM=addM(detM,+e.n);else detY=String(+detY+ +e.n);await route()},
+ bimp:()=>impSheet(),
+ pwains:async()=>{const e=window._bip;if(!e)return;e.prompt();try{await e.userChoice}catch(x){}window._bip=null;render()},
+ fsset:async()=>{try{const h=await showDirectoryPicker({mode:'readwrite',id:'routine'});dirH=h;await idb('put',h);fsState='on';await writeFile();render();toast('Your data is now saved in '+h.name)}catch(x){if(x?.name!=='AbortError')toast('Couldn’t use that folder')}},
+ fsre:async()=>{try{if(await dirH.requestPermission({mode:'readwrite'})==='granted'){fsState='on';await writeFile();render();toast('Saving to '+dirH.name+' again')}}catch(x){}},
+ fsoff:async()=>{dirH=null;fsState='';try{await idb('put',null)}catch(x){}render()},
+ gssave:async()=>{const v=($('#gsu')?.value||'').trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(v)){toast('Paste the web app link that starts with https://script.google.com/');return}
+  cfg.gsUrl=v;cfg.gsKey=cfg.gsKey||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');gsInit();save('config');
+  try{await mcp.callTool(GC,'ping',{});toast('Google Calendar linked ✓');render();syncCal()}catch(x){toast('Couldn’t reach it: '+(x?.message||'check the link'));render()}},
+ gsoff:()=>{cfg.gsUrl='';mcp=null;save('config');render()},
+ cplink:async()=>{try{await navigator.clipboard.writeText(APP);toast('Link copied — open it on your phone')}catch(x){toast(APP)}},
+ dkins:async()=>{try{const r=await dk.install.request();if(r==='installed')toast('Installing your desktop app…');dkState=await dk.install.state();render()}catch(x){toast('Couldn’t install here. Open this page in the Claude desktop app.')}},
+ dkopen:async()=>{try{await dk.install.open?.()}catch(x){}},
+ bdl:async()=>{const m=$('#bmsg');try{await ensureRange(cfg.since,TODAY());await dls.save({filename:`daily-routine-backup-${TODAY()}.json`,data:JSON.stringify({app:'daily-routine',at:TODAY(),cfg,months})});m.textContent='Backup file saved.'}catch(x){m.textContent='The download didn’t go through. Try Copy as text instead.'}},
+ snapres:async(e,b)=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to restore';return}try{const sn=await S.get('snap-'+e.k);if(!sn?.cfg)throw 0;cfg=sn.cfg;migrate();applySkin();save('config');render();toast('Restored the copy from '+fmtS(sn.at))}catch(x){toast('Couldn’t load that copy')}},
+ bcopy:async()=>{const m=$('#bmsg');try{await ensureRange(cfg.since,TODAY());await navigator.clipboard.writeText(JSON.stringify({cfg,months}));m.textContent='Copied. Paste it into a note or email to yourself.'}catch(x){m.textContent='Couldn’t copy here. Try again from the full-screen app.'}},
+ sclose:close,
+ sdel:(e,b)=>{if(!onSheet?.del)return;if(b.dataset.sure){const sy=onSheet.sync;mut(onSheet.del,'config');close();if(sy)syncCal()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}},
+ calsync:()=>syncCal(),
+ dpadd:()=>{const v=$('#dpick')?.value,h=$('#sf [name=dates]');if(!v||!h)return;const L=new Set(h.value.split(',').filter(Boolean));L.add(v);h.value=[...L].sort().join(',');drawDates()},
+ dprm:e=>{const h=$('#sf [name=dates]');h.value=h.value.split(',').filter(x=>x&&x!==e.v).join(',');drawDates()},
+ fstart:e=>{mut(()=>{cfg.fasts[day]={k:e.k,s:'on'}},'config');cheer(pick(['May Allah accept your fast','Bismillah! Have a blessed fast','Ramadan or not, fasting is beautiful']),1)},
+ fbroke:()=>mut(()=>{const f=cfg.fasts[day];if(f)f.s=f.s==='broken'?'on':'broken'},'config'),
+ fcancel:()=>mut(()=>{delete cfg.fasts[day]},'config'),
+ fpnew:()=>fpSheet(),fpx:e=>mut(()=>{delete cfg.fplan.dates[e.s]},'config'),
+ lnew:()=>longSheet(),ledit:e=>longSheet(cfg.longs.find(L=>L.id===e.id))};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(!f)return;
+ if(el.tagName!=='A')e.preventDefault();e.stopPropagation();lastRect=el.getBoundingClientRect();const d={...el.dataset};if(d.i!=null&&!isNaN(d.i))d.i=+d.i;f(d,el)});
+document.addEventListener('keydown',e=>{const a=e.target.dataset?.act;if((e.key==='Enter'||e.key===' ')&&a==='dz'){e.preventDefault();lastRect=e.target.getBoundingClientRect();A.dz({...e.target.dataset},e.target)}
+ if(e.key==='Enter'&&e.target.dataset?.in==='na'){e.preventDefault();e.target.closest('.inl').querySelector('[data-act=nadd]').click()}if(e.key==='Escape')close()});
+function calcLive(el){const box=el.closest('.calc[data-c]');if(!box)return;const c=getCalc(box.dataset.c);if(!c)return;
+ const nv=v=>{const x=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(x)?'':x};
+ if(el.dataset.cin)c[el.dataset.cin]=nv(el.value);
+ if(el.dataset.cmode)c.chMode=el.value;
+ if(el.dataset.cr){const row=c[el.dataset.cr][+el.dataset.i];if(row)row[el.dataset.f]=el.dataset.f==='v'?nv(el.value):el.value}
+ const o=calcOut(c),set=(k,v)=>{const n=box.querySelector(`[data-o="${k}"]`);if(n)n.textContent=v};
+ const un=document.querySelector(`[data-upd="${CSS.escape(box.dataset.c)}"]`),cc=cfg.crochet.find(x=>x.id===box.dataset.c);if(un&&cc)un.innerHTML=updNote(cc);
+ set('svc',rs(o.svc));set('mat',rs(o.mat));set('ind',rs(o.ind));set('sum',`${rs(o.svc)} + ${rs(o.mat)} + ${rs(o.ind)}`);set('cost',rs(o.cost));set('form',fml(o));set('price',rs(o.price));set('profit',rs(o.profit));set('charity',rs(o.charity));set('chp',num(o.ch));set('chline',chLine(o))}
+const fml=o=>`${rs(o.cost)} × ${num(1+o.pr/100)}`+(o.add?` × ${+(1+o.ch/100).toFixed(3)}`:'');
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.cin||el.dataset.cr)calcLive(el)});
+document.addEventListener('change',e=>{const el=e.target,k=el.dataset.in;if(el.closest('#sf')){sync();return}if(!ready)return;
+ if('hzon' in el.dataset){cfg.hzOn=el.checked;save('config');toast(el.checked?'Period tracking is on':'Period tracking is off');render();syncCal();return}
+ if(el.dataset.rem){const g=el.dataset.rem,on=el.checked;cfg.rem=cfg.rem||{};
+  if(g==='all'){cfg.rem.all=on;setRem(()=>true,on)}else{cfg.rem[g]=on;setRem(k=>grpOf(k)===g,on)}return}
+ if(el.dataset.fp){const f=el.dataset.fp;cfg.fplan[f]=f==='adj'?Math.max(0,+el.value||0):el.checked;save('config');render();return}
+ if(el.dataset.cin||el.dataset.cr||el.dataset.cmode){calcLive(el);save('config');return}
+ if(el.dataset.cf){const c=cfg.crochet.find(x=>x.id===el.dataset.id);if(c){const f=el.dataset.cf;if(f==='sold'){const x=parseFloat(el.value.replace(/[^0-9.]/g,''));c.sold=isNaN(x)?'':x}else c[f]=el.value;save('config');if(['status','purl','size','name','sold','client'].includes(f))render()}return}
+ if(!k)return;
+ const r=()=>rec(day),id=el.dataset.id,t=tById(id),b=score(day);
+ if(k==='sr'){const u=units(el.dataset.p)[+el.dataset.i];if(!u)return;u.r=u.r||[];u.r[+el.dataset.j]=el.value.trim();save(mk(day));return}
+ if(k==='nv'){const v=parseFloat(el.value),R=r();R.v=R.v||{};if(isNaN(v))delete R.v[id];else R.v[id]=v}
+ else if(k==='qa'||k==='qu'||k==='qr'||k==='qy'){const R=r();R.q=R.q||{};const q=R.q[id]=R.q[id]||{};const f={qa:'a',qu:'u',qr:'r',qy:'y'}[k];q[f]=k==='qa'||k==='qy'?(el.value===''?'':+el.value):el.value.trim();if(k==='qa'&&+el.value>0){lastRect=el.getBoundingClientRect();cheer(pick(['Quran logged. MashaAllah!','Beautiful recitation!','Keep it up!']))}}
+ else if(k==='tx'){const R=r();R.x=R.x||{};const v=el.value.trim();if(v)R.x[id]=v;else delete R.x[id]}
+ else if(k==='mc'){cfg.mc=el.value;applySkin();save('config');return}
+ else if(k==='ftype'){const f=cfg.fasts[day];if(f){f.k=el.value;save('config');render()}return}
+ else if(k==='la'||k==='lb'){const L=cfg.longs.find(x=>x.id===id);if(!L)return;const row=el.closest('.inl'),a=+row.querySelector('[data-in=la]').value||1,bv=row.querySelector('[data-in=lb]').value,tot=AYAH[L.n-1],R=r();R.ls=R.ls||{};
+  if(bv===''){delete R.ls[id];save(mk(day));return}const bb=Math.min(tot,Math.max(a,+bv));R.ls[id]={a,b:bb};let fin=false;if(bb>L.at){L.at=bb;if(L.at>=tot){L.rounds=(L.rounds||0)+1;L.at=0;fin=true}}save(mk(day));save('config');lastRect=el.getBoundingClientRect();
+  cheer(fin?`You completed Surah ${SURAHS[L.n-1]}! MashaAllah`:`${bb-a+1} ayat today. MashaAllah!`,fin);render();afterScore(b);return}
+ else return;
+ save(mk(day));refresh(el,t);afterScore(b)});
+document.addEventListener('change',async e=>{if(e.target.id!=='bfile')return;const f=e.target.files[0];e.target.value='';if(!f)return;try{restoreObj(JSON.parse(await f.text()));render();toast('Backup restored')}catch(x){toast('That file isn’t a Daily routine backup')}});
+document.addEventListener('wheel',e=>{const el=e.target;if(el.matches?.('input[type=number]')&&document.activeElement===el)el.blur()},{passive:true});
+$('#fpick').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!assets||!fTarget)return;const o=owner(fTarget);if(!o)return;o.files=o.files||[];
+ for(const f of fs){toast('Saving '+f.name+'…');try{const a=await assets.upload(f);o.files.push({id:a.id,name:f.name,ct:a.contentType||f.type});save('config');render();toast('Attached '+f.name)}catch(x){toast(x?.message||'Couldn’t upload '+f.name)}}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
+ if(f.dataset.form==='sheet'&&onSheet){try{const sy=onSheet.sync;onSheet.fn(fd);save('config');close();render();if(sy)syncCal()}catch(x){alertIn(f,'That didn’t look right. Please check and try again.')}return}
+ if(f.dataset.form==='qadd'){const t=fd.get('t').trim();if(!t)return;const tk=T(t,'Scheduled',{t:'dates',d:[day]},{time:fd.get('time')||'',slug:uniqSlug(t)});mut(()=>cfg.tasks.push(tk),'config');toast('Added to '+(day===TODAY()?'today':fmtS(day)));if(fd.get('gcal')==='on'&&tk.time)calCreate(tk);return}
+ if(f.dataset.form==='iadd'){const p=cfg.projects.find(p=>p.id===f.dataset.p);let t=fd.get('t').trim();if(!t&&p.kind==='ep')t='Episode '+(p.items.length+1);if(!t)return;
+  mut(()=>p.items.push({...IT(t),due:fd.get('due')||''}),'config')}
+ if(f.dataset.form==='sadd'){const t=fd.get('t').trim();if(!t)return;mut(()=>{const it=cfg.projects.find(x=>x.id===f.dataset.p).items.find(i=>i.id===f.dataset.it);it.subs=it.subs||[];it.subs.push({id:uid(),t,done:false});it.done=false},'config');document.querySelector(`[data-form=sadd][data-it="${f.dataset.it}"] input`)?.focus()}
+ if(f.dataset.form==='csadd'){const t=fd.get('t').trim();if(!t)return;mut(()=>{cfg.crochet.find(c=>c.id===f.dataset.c).subs.push({id:uid(),t,done:false})},'config');document.querySelector(`[data-form=csadd][data-c="${f.dataset.c}"] input`)?.focus()}
+ if(f.dataset.form==='ladd'){let u=fd.get('url').trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;u=u.replace(/^http:/i,'https:');mut(()=>{const o=owner(f.dataset.o);o.links=o.links||[];o.links.push({t:fd.get('t').trim(),url:u})},'config');toast('Link added')}});
+function alertIn(f,msg){let p=f.querySelector('.err');if(!p){p=document.createElement('p');p.className='err';p.style.color='var(--acc)';f.querySelector('.acts').before(p)}p.textContent=msg}
+
+function stepArr(o){const[k,a,b]=o.split(':');if(k==='c')return cfg.crochet.find(x=>x.id===a)?.subs;const it=cfg.projects.find(x=>x.id===a)?.items.find(i=>i.id===b);return it?(it.subs=it.subs||[]):null}
+function stepSheet(o,id){const arr=stepArr(o),st=arr?.find(x=>x.id===id);if(!st)return;
+ sheet('Edit step',`<label>Step<input name="t" value="${esc(st.t)}" required></label><label class="cb"><input type="checkbox" name="d"${st.done?' checked':''}> Done</label>`,fd=>{const t=fd.get('t').trim();if(!t)throw 0;st.t=t;st.done=fd.get('d')==='on';
+  if(o.startsWith('i:')){const[,a,b]=o.split(':');const it=cfg.projects.find(x=>x.id===a).items.find(i=>i.id===b);it.done=it.subs.every(x=>x.done)}},()=>{const i=arr.indexOf(st);if(i>=0)arr.splice(i,1)})}
+/* ---------- drag to reorder ---------- */
+let drag=null,dragT=0;
+function commitOrder(list){const keys=[...list.querySelectorAll(':scope>[data-dk]')].map(x=>x.dataset.dk),L=list.dataset.list;
+ if(L==='proj')cfg.projects.sort((a,b)=>keys.indexOf(a.id)-keys.indexOf(b.id));
+ else if(L==='cro')cfg.crochet.sort((a,b)=>keys.indexOf(a.id)-keys.indexOf(b.id));
+ else if(L.startsWith('cst:')||L.startsWith('pst:')){const arr=stepArr(L.startsWith('cst:')?'c:'+L.slice(4):'i:'+L.slice(4));if(arr)arr.sort((a,b)=>keys.indexOf(a.id)-keys.indexOf(b.id))}
+ else{const pres=new Set(keys),base=cfg.order?.length?[...cfg.order]:[...TDEF];for(const k of keys)if(!base.includes(k))base.push(k);let j=0;cfg.order=base.map(k=>pres.has(k)?keys[j++]:k)}
+ save('config')}
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;const b=g.closest('[data-dk]'),list=b?.parentElement;if(!b||!list?.dataset.list)return;e.preventDefault();
+ const r=b.getBoundingClientRect(),ph=document.createElement('div');ph.className='ph-drop';ph.style.height=r.height+'px';list.insertBefore(ph,b);
+ b.classList.add('dragging');b.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;z-index:40;pointer-events:none;margin:0`;
+ drag={b,list,ph,off:e.clientY-r.top,y:e.clientY};try{g.setPointerCapture(e.pointerId)}catch(x){}
+ dragT=setInterval(()=>{if(!drag)return;const y=drag.y;if(y<90)scrollBy(0,-14);else if(y>innerHeight-130)scrollBy(0,14);place()},30)});
+function place(){const{b,list,ph,y}=drag;b.style.top=(y-drag.off)+'px';const sibs=[...list.querySelectorAll(':scope>[data-dk]')].filter(x=>x!==b);
+ const nx=sibs.find(x=>{const r=x.getBoundingClientRect();return y<r.top+r.height/2});if(nx){if(ph.nextSibling!==nx)list.insertBefore(ph,nx)}else if(list.lastElementChild!==ph)list.appendChild(ph)}
+document.addEventListener('pointermove',e=>{if(!drag)return;drag.y=e.clientY;place()});
+function endDrag(){if(!drag)return;clearInterval(dragT);const{b,list,ph}=drag;list.insertBefore(b,ph);ph.remove();b.classList.remove('dragging');b.style.cssText='';drag=null;commitOrder(list);render();toast('Order saved')}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-grip]');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();
+ const b=g.closest('[data-dk]'),list=b.parentElement,k=b.dataset.dk;if(e.key==='ArrowUp'&&b.previousElementSibling)list.insertBefore(b,b.previousElementSibling);else if(e.key==='ArrowDown'&&b.nextElementSibling)list.insertBefore(b.nextElementSibling,b);
+ commitOrder(list);render();document.querySelector(`[data-dk="${CSS.escape(k)}"] [data-grip]`)?.focus()});
+
+/* ---------- data folder + offline photos ---------- */
+let dirH=null,fsState='',fsT=0;
+const idb=(m,v)=>new Promise((res,rej)=>{const r=indexedDB.open('rt-fs',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const st=r.result.transaction('h',m==='get'?'readonly':'readwrite').objectStore('h'),q=m==='get'?st.get('dir'):st.put(v,'dir');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}});
+const bdb=(m,k,v)=>new Promise((res,rej)=>{const r=indexedDB.open('rt-blobs',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const st=r.result.transaction('b',m==='get'?'readonly':'readwrite').objectStore('b'),q=m==='get'?st.get(k):m==='del'?st.delete(k):st.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}});
+assets={async upload(f){const id='f'+Date.now().toString(36)+uid();await bdb('put',id,f);BL[id]=URL.createObjectURL(f);
+  if(dirH&&fsState==='on')try{const ph=await dirH.getDirectoryHandle('photos',{create:true}),h=await ph.getFileHandle(id+'-'+f.name.replace(/[^\w.\-]+/g,'_'),{create:true}),w=await h.createWritable();await w.write(f);await w.close()}catch(e){}
+  return{id,contentType:f.type}},async delete(id){await bdb('del',id)}};
+async function fsInit(){try{if(!window.showDirectoryPicker)return;dirH=await idb('get');if(dirH){const p=await dirH.queryPermission({mode:'readwrite'});fsState=p==='granted'?'on':'reconnect'}}catch(e){}}
+function allData(){const m={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^rt-\d{4}-\d{2}$/.test(k))try{m[k.slice(3)]=JSON.parse(localStorage.getItem(k))}catch(e){}}return{app:'daily-routine',at:new Date().toISOString(),cfg,months:m}}
+async function writeFile(){const h=await dirH.getFileHandle('daily-routine-data.json',{create:true}),w=await h.createWritable();await w.write(JSON.stringify(allData(),null,1));await w.close()}
+function fileSave(){if(!dirH||fsState!=='on')return;clearTimeout(fsT);fsT=setTimeout(()=>writeFile().catch(()=>{fsState='reconnect';render()}),800)}
+/* ---------- Google Calendar via the person's own Apps Script ---------- */
+function gsInit(){if(!cfg?.gsUrl){mcp=null;return}
+ mcp={async callTool(server,tool,input){input={...(input||{})};if(tool==='list_events'){input.startTime=new Date(input.startTime).toISOString();input.endTime=new Date(input.endTime).toISOString()}
+  let r;try{r=await fetch(cfg.gsUrl,{method:'POST',body:JSON.stringify({key:cfg.gsKey,tool,input})})}catch(e){throw{code:'server_unavailable',message:'No internet, or the link is wrong'}}
+  let j;try{j=await r.json()}catch(e){throw{code:'server_unavailable',message:'The link didn’t answer as expected'}}
+  if(j.error)throw{code:/key/i.test(j.error)?'blocked_by_policy':'tool_error',message:j.error};return{payload:j.result}}}}
+
+/* ---------- start ---------- */
+function migrate(){const d=defaults();for(const k of['periods','az','projects','tasks','qs','crochet','calc','longs','fasts','fplan','muted'])cfg[k]=cfg[k]||d[k];cfg.hz=cfg.hz||{};if(!cfg.streaks)cfg.streaks=['all5','az-m'];if(!('ls' in cfg.hz))cfg.hz.ls='exc';if(!('fast' in cfg.hz))cfg.hz.fast='exc';
+ const CALN={'Food — calories':'food (calories)','Weight':'weight check-in','Agentic AI course session':'agentic ai course','SMM course session':'smm course','Diary — today’s rant':'diary'};for(const t of cfg.tasks)if(!t.cal&&CALN[t.name])t.cal=CALN[t.name];cfg.since=cfg.since||TODAY();cfg.skin=cfg.skin||'peach';
+ if(!cfg.hz){cfg.hz={pr:'exc',qs:'exc','az-p':'exc'};for(const t of cfg.tasks)if(t.haiz||t.type==='quran')cfg.hz['t-'+t.id]='exc'}
+ if((cfg.azv||0)<3){cfg.az=AZ.map(a=>({...a}));cfg.azv=3}
+ if((cfg.v||0)<3){cfg.skin=cfg.skin==='peach'||!SK[cfg.skin]?'peach':cfg.skin;cfg.v=3}
+ for(const t of cfg.tasks){t.slug=t.slug||slug(t.name);t.type=t.type||'check';t.mode=t.mode||'log';t.freq=t.freq||DAILY;delete t.haiz}
+ for(const p of cfg.projects){p.links=p.links||[];p.files=p.files||[];for(const i of p.items)i.subs=i.subs||[]}
+ for(const c of cfg.crochet){if(c.price===undefined){const pr=Math.round(calcOut(c.calc||{}).price);c.price=pr||0}c.links=c.links||[];c.files=c.files||[];c.subs=c.subs||[];c.calc=c.calc||CALC();c.dz=c.dz||{files:[],links:[]}}}
+async function init(){
+ try{if(window.claude?.use){const [d,u]=await to(Promise.all([claude.use('db'),claude.use('user')]),20000);
+  if(d&&u){const id=await to(u.id(),10000);let w=null;try{w=await to(u.can('data.write'),8000)}catch(x){}try{OWNER=!!(await to(u.isOwner(),8000))}catch(x){}if(id&&w!==false){db=d;base=`data/users/${id}/`;MODE='cloud'}}
+  claude.use('assets').then(a=>{assets=a;if(ready&&a)render()}).catch(()=>{});
+  claude.use('desktop').then(async d=>{dk=d;try{if(d?.app)d.app.dock.setIcon(drawIcon()).catch(()=>{});else if(d?.install)dkState=await d.install.state()}catch(x){}if(ready)render()}).catch(()=>{});
+  claude.use('downloads').then(d=>{dls=d;if(ready&&d)render()}).catch(()=>{});
+  claude.use('mcp').then(m=>{mcp=m;if(ready&&m){render();autoSync()}}).catch(()=>{})}}catch(e){}
+ try{cfg=await S.get('config')}catch(e){cfgBad=true}
+ const fresh=!cfg;if(!cfg)cfg=defaults();const v0=cfg.v;migrate();applySkin();
+ const t=TODAY();await ensureMonth(mk(t));await ensureMonth(mk(addD(t,-31)));
+ ready=true;sv(MODE==='cloud'?'Synced ✓':'Saved on this device');if(!fresh&&(v0||0)<3)save('config');route();fsInit().then(()=>{if(view==='setup')render()});gsInit();autoSync();snapshot()}
+function autoSync(){if(!mcp||!ready||cfgBad)return;const live=cfg.periods.some(p=>!p.e||p.e>=TODAY())||Object.keys(cfg.muted||{}).length;if(live&&cfg.calSync?.at!==TODAY())syncCal()}
+tabs();greet();route();init();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e;if(ready&&view==='setup')render()});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

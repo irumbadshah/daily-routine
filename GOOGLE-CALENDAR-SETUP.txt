@@ -1,0 +1,23 @@
+LINK THE APP TO YOUR GOOGLE CALENDAR (no Claude needed) — about 5 minutes, once
+
+This lets the app mute your namaz and other excused reminders on haiz days, and add
+calendar reminders for new tasks. It runs inside your own Google account.
+
+1. Go to script.google.com (signed in with the Google account that has your calendar).
+2. Click "New project". Name it: Daily routine link.
+3. Delete everything in Code.gs. Open the file google-calendar-link\Code.gs from this folder
+   with Notepad, copy all of it, and paste it in. Click Save (the disk icon).
+4. On the left, next to "Services", click +. Choose "Google Calendar API", then Add.
+5. Click Deploy -> New deployment. Click the gear next to "Select type" -> Web app.
+   - Execute as: Me
+   - Who has access: Anyone
+   Click Deploy. Google asks you to authorise: choose your account -> Advanced ->
+   "Go to Daily routine link (unsafe)" -> Allow. (It says "unsafe" only because you wrote
+   the script yourself rather than Google checking it. It runs only in your account.)
+6. Copy the "Web app URL" (it starts with https://script.google.com/macros/s/ and ends with /exec).
+7. In the app: Setup -> Google Calendar -> paste the link -> Save & test.
+   You should see "Google Calendar linked ✓".
+
+Done. The first app that connects becomes the only one allowed to use this link.
+If you ever change the script, use Deploy -> Manage deployments -> Edit -> New version,
+so the link stays the same.

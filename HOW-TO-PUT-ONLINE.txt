@@ -1,0 +1,23 @@
+DAILY ROUTINE — put it online for free (GitHub Pages)
+
+1. Go to github.com and create a free account (or sign in).
+2. Click + (top right) -> New repository. Name it: daily-routine. Choose Public. Click Create repository.
+3. On the new page, click "uploading an existing file".
+4. Drag in ALL the files from this folder (index.html, azkar.js, sw.js, manifest.webmanifest and the 3 icon files).
+   Drag the files themselves, not the folder. Then click "Commit changes".
+5. Open Settings -> Pages. Under "Build and deployment": Source = Deploy from a branch, Branch = main, folder = / (root). Click Save.
+6. Wait 1–2 minutes and refresh. Your link appears at the top, like:
+   https://YOUR-USERNAME.github.io/daily-routine/
+7. Send that link to anyone. No Claude account is needed.
+
+INSTALL ON A PHONE
+- Android (Chrome): open the link -> tap the "Install" banner, or menu ⋮ -> Install app / Add to Home screen.
+- iPhone (Safari): open the link -> Share -> Add to Home Screen. Then always use the app from that icon.
+
+UPDATING LATER
+When Claude makes you new files, open your daily-routine repository -> Add file -> Upload files,
+drag the new files in (they replace the old ones) -> Commit changes. Everyone's entries are kept.
+
+GOOD TO KNOW
+- Each person's entries are saved only on their own device. Nobody else can see them.
+- To keep a copy or move to a new phone: Setup -> Backup -> Download backup file, then Restore from file.
